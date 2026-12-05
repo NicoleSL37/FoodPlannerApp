@@ -380,7 +380,7 @@ Genera un APK de vista previa con:
 eas build --platform android --profile preview
 ```
 
-<!-- COMPLETAR: enlace al build de EAS o al GitHub Release con el .apk -->
+Descarga el APK de vista previa (Android): [FoodPlanner v1.0.0](https://expo.dev/accounts/nicolesl37/projects/FoodPlannerApp/builds/f8de36ed-e4c5-4d74-a3ad-a77c0f660efd)
 
 ## Cómo ejecutar las pruebas
 
