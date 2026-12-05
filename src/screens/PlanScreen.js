@@ -7,7 +7,6 @@ import {
     TouchableOpacity,
     ScrollView,
     Alert,
-    useWindowDimensions,
 } from 'react-native';
 import { Feather, Ionicons } from '@expo/vector-icons';
 import { UserContext } from '../context/UserContext';
@@ -19,10 +18,11 @@ import { buildDays, countPlanned, dateKey } from '../utils/plan';
 import usePermission from '../hooks/usePermission';
 import { getMealReminderDate } from '../services/notificationService';
 import { logger } from '../utils/logger';
+import useColumns from '../hooks/useColumns';
 
 export default function PlanScreen({ navigation, route }) {
-    const { width } = useWindowDimensions();
-    const wideLayout = width >= 700;
+    const columns = useColumns();
+    const wideLayout = columns > 1;
     // El plan vive en UserContext y se guarda en AsyncStorage (por usuario)
     const { plan, setMeal, removeMeal, favorites, viewed, history, settings } = useContext(UserContext);
     const { status: notificationPermission } = usePermission('notifications');
@@ -188,12 +188,12 @@ export default function PlanScreen({ navigation, route }) {
                 </View>
 
                 {/* Lista de comidas del día seleccionado */}
-                <View style={styles.mealsContainer}>
+                <View style={[styles.mealsContainer, wideLayout && styles.mealsContainerWide]}>
                     {MEAL_SLOTS.map((slot) => {
                         const meal = dailyPlan[slot.id];
 
                         return (
-                            <View key={slot.id} style={styles.mealSection}>
+                            <View key={slot.id} style={[styles.mealSection, wideLayout && styles.mealSectionWide]}>
                                 <View style={styles.mealHeader}>
                                     <View style={styles.mealHeaderTitle}>
                                         <Text style={styles.mealTitle}>{slot.title}</Text>
@@ -242,7 +242,7 @@ export default function PlanScreen({ navigation, route }) {
                                         </View>
                                     </TouchableOpacity>
                                 ) : (
-                                    <TouchableOpacity style={styles.emptyMealCard} onPress={() => setPickerSlot(slot.id)}>
+                                    <TouchableOpacity style={[styles.emptyMealCard, wideLayout && styles.emptyMealCardWide]} onPress={() => setPickerSlot(slot.id)}>
                                         <View style={styles.emptyIconBox}>
                                             <Feather name="plus" size={16} color={colors.primary} />
                                         </View>
@@ -443,8 +443,18 @@ const styles = StyleSheet.create({
         paddingHorizontal: 20,
         gap: 16,
     },
+    mealsContainerWide: {
+        flexDirection: 'row',
+        flexWrap: 'wrap',
+        alignItems: 'stretch',
+        justifyContent: 'space-between',
+    },
     mealSection: {
         width: '100%',
+    },
+    mealSectionWide: {
+        width: '48%',
+        minHeight: 190,
     },
     mealHeader: {
         flexDirection: 'row',
@@ -555,6 +565,10 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center',
         gap: 8,
+    },
+    emptyMealCardWide: {
+        minHeight: 154,
+        flex: 1,
     },
     emptyIconBox: {
         width: 40,
