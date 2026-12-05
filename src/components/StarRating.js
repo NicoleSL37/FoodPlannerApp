@@ -13,7 +13,8 @@ export default function StarRating({ value = null, onChange, label = 'Valoració
                     return (
                         <TouchableOpacity key={star} disabled={readOnly || !onChange}
                             onPress={() => onChange(star)} accessibilityRole="button"
-                            accessibilityLabel={`${star} ${star === 1 ? 'estrella' : 'estrellas'}`}>
+                            accessibilityLabel={`${star} ${star === 1 ? 'estrella' : 'estrellas'}`}
+                            accessibilityState={{ selected: active }}>
                             <Feather name="star" size={size} color={active ? colors.accent : colors.text40}
                                 fill={active ? colors.accent : 'transparent'} />
                         </TouchableOpacity>

@@ -95,7 +95,7 @@ const styles = StyleSheet.create({
     logCard: { padding: 12, borderRadius: 14, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.white },
     logHeader: { flexDirection: 'row', alignItems: 'center', gap: 8 },
     logLevel: { fontSize: 10, fontWeight: '800' },
-    levelINFO: { color: colors.primary },
+    levelINFO: { color: colors.primaryText },
     levelWARN: { color: colors.accent },
     levelERROR: { color: colors.danger },
     levelDEBUG: { color: colors.text50 },

@@ -14,7 +14,7 @@ export default function RecentRecipes({ recipes, onSelect, onClear }) {
         <View style={styles.container}>
             <View style={styles.header}>
                 <Text style={styles.title}>Vistas recientemente</Text>
-                <TouchableOpacity onPress={onClear} accessibilityLabel="Borrar recetas vistas">
+                <TouchableOpacity onPress={onClear} accessibilityRole="button" accessibilityLabel="Borrar recetas vistas">
                     <Text style={styles.clear}>Borrar</Text>
                 </TouchableOpacity>
             </View>
@@ -48,7 +48,7 @@ const styles = StyleSheet.create({
         marginBottom: 10,
     },
     title: { fontSize: 15, fontWeight: '800', color: colors.text },
-    clear: { fontSize: 12, fontWeight: '700', color: colors.primary },
+    clear: { fontSize: 12, fontWeight: '700', color: colors.primaryText },
     list: { paddingHorizontal: 20, gap: 12 },
     card: {
         width: 128,

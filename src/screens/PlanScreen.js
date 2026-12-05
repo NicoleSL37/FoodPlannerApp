@@ -232,6 +232,7 @@ export default function PlanScreen({ navigation, route }) {
                                                 style={styles.removeBtn}
                                                 onPress={() => handleRemove(slot, meal)}
                                                 accessibilityLabel={`Quitar ${meal.title} del plan`}
+                                accessibilityRole="button"
                                             >
                                                 <Feather name="trash-2" size={16} color={colors.text50} />
                                             </TouchableOpacity>
@@ -312,7 +313,7 @@ const styles = StyleSheet.create({
     subtitle: {
         fontSize: 14,
         fontWeight: 'bold',
-        color: colors.primary,
+        color: colors.primaryText,
         marginTop: 4,
     },
     weekBadge: {
@@ -351,7 +352,7 @@ const styles = StyleSheet.create({
         backgroundColor: colors.border,
     },
     dayCardActive: {
-        backgroundColor: colors.primary,
+        backgroundColor: colors.primaryText,
         shadowColor: colors.primary,
         shadowOffset: { width: 0, height: 2 },
         shadowOpacity: 0.3,
@@ -432,7 +433,7 @@ const styles = StyleSheet.create({
     nutritionPercentageText: {
         fontSize: 12,
         fontWeight: 'bold',
-        color: colors.primary,
+        color: colors.primaryText,
     },
     mealsContainer: {
         paddingHorizontal: 20,
@@ -461,7 +462,7 @@ const styles = StyleSheet.create({
     mealTime: {
         fontSize: 11,
         fontWeight: '600',
-        color: colors.primary,
+        color: colors.primaryText,
     },
     mealTimeEmpty: {
         fontSize: 11,
@@ -524,7 +525,7 @@ const styles = StyleSheet.create({
     mealMetaTime: {
         fontSize: 11,
         fontWeight: '600',
-        color: colors.primary,
+        color: colors.primaryText,
     },
     completeBtn: {
         paddingHorizontal: 10,
@@ -537,7 +538,7 @@ const styles = StyleSheet.create({
     completeBtnText: {
         fontSize: 10,
         fontWeight: 'bold',
-        color: colors.primary,
+        color: colors.primaryText,
         marginTop: 2,
     },
     emptyMealCard: {

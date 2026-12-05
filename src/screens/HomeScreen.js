@@ -264,7 +264,7 @@ const styles = StyleSheet.create({
     },
     searchModes: { marginHorizontal: 20, marginTop: 8, flexDirection: 'row', gap: 8 },
     searchMode: { paddingHorizontal: 14, paddingVertical: 8, borderRadius: 16, backgroundColor: colors.border },
-    searchModeActive: { backgroundColor: colors.primary },
+    searchModeActive: { backgroundColor: colors.primaryText },
     searchModeText: { color: colors.text, fontSize: 12, fontWeight: '700' },
     searchModeTextActive: { color: colors.white },
     searchInput: {

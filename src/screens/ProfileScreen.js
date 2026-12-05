@@ -58,7 +58,8 @@ export default function ProfileScreen({ navigation }) {
                         <Text style={styles.headerTitle}>Mi Perfil</Text>
                         <Text style={styles.headerSubtitle}>Gestiona tu cuenta y preferencias</Text>
                     </View>
-                    <TouchableOpacity style={styles.settingsButton}>
+                    <TouchableOpacity style={styles.settingsButton} onPress={handleNavigateSettings}
+                        accessibilityRole="button" accessibilityLabel="Abrir configuración">
                         <Feather name="settings" size={18} color={colors.text} />
                     </TouchableOpacity>
                 </View>
@@ -245,7 +246,7 @@ const styles = StyleSheet.create({
     },
     userEmail: {
         fontSize: 12,
-        color: colors.primary,
+        color: colors.primaryText,
         fontWeight: '600',
         marginTop: 2,
         marginBottom: 16,

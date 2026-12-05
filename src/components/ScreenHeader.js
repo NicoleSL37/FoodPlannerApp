@@ -10,7 +10,7 @@ import { colors } from '../theme/colors';
 export default function ScreenHeader({ title, subtitle, onBack, right }) {
     return (
         <View style={styles.header}>
-            <TouchableOpacity style={styles.backButton} onPress={onBack} accessibilityLabel="Volver">
+            <TouchableOpacity style={styles.backButton} onPress={onBack} accessibilityRole="button" accessibilityLabel="Volver">
                 <Feather name="chevron-left" size={20} color={colors.text} />
             </TouchableOpacity>
 

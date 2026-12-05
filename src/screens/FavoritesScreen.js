@@ -118,7 +118,7 @@ const styles = StyleSheet.create({
     subtitle: {
         fontSize: 14,
         fontWeight: '700',
-        color: colors.primary,
+        color: colors.primaryText,
         marginTop: 4,
     },
     counterBadge: {

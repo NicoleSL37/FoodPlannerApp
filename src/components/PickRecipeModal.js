@@ -66,6 +66,7 @@ const styles = StyleSheet.create({
         paddingTop: 12,
         paddingBottom: 24,
         maxHeight: '75%',
+        width: '100%', maxWidth: 680, alignSelf: 'center',
     },
     handle: { alignSelf: 'center', width: 40, height: 4, borderRadius: 2, backgroundColor: colors.borderStrong, marginBottom: 16 },
     title: { fontSize: 20, fontWeight: '800', color: colors.text },

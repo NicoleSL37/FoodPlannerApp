@@ -30,6 +30,7 @@ function RecipeCard({
                 <TouchableOpacity
                     style={styles.heartButton}
                     onPress={() => onToggleFavorite?.(recipe)}
+                    accessibilityRole="button"
                     accessibilityLabel={isFavorite ? 'Quitar de favoritos' : 'Agregar a favoritos'}
                 >
                     <Ionicons name={isFavorite ? 'heart' : 'heart-outline'} size={18} color={colors.danger} />
@@ -152,10 +153,10 @@ const styles = StyleSheet.create({
     categoryLabel: {
         fontSize: 11,
         fontWeight: '600',
-        color: colors.primary,
+        color: colors.primaryText,
     },
     viewButton: {
-        backgroundColor: colors.primary,
+        backgroundColor: colors.primaryText,
         paddingHorizontal: 14,
         paddingVertical: 6,
         borderRadius: 8,

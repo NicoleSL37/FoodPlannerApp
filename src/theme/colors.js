@@ -9,6 +9,7 @@ export const colors = {
 
     // Marca
     primary: '#84A98C',
+    primaryText: '#49644F',
     primarySoft: 'rgba(132, 169, 140, 0.12)',
     primaryTint: 'rgba(132, 169, 140, 0.15)',
     primaryMid: 'rgba(132, 169, 140, 0.2)',

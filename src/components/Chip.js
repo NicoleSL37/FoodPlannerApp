@@ -42,7 +42,7 @@ const sizes = {
 
 const styles = StyleSheet.create({
     base: { alignItems: 'center', justifyContent: 'center' },
-    active: { backgroundColor: colors.primary },
+    active: { backgroundColor: colors.primaryText },
     activeShadow: {
         shadowColor: colors.primary,
         shadowOffset: { width: 0, height: 3 },

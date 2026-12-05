@@ -197,7 +197,7 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   activeChip: {
-    backgroundColor: colors.primary,
+    backgroundColor: colors.primaryText,
     shadowColor: colors.black,
     shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.1,
