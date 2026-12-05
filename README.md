@@ -277,16 +277,16 @@ Desde **Configuración → Diagnóstico → Ver registro de eventos** se puede c
 | P19 | Abrir receta desde notificación | Tocar un recordatorio que tenga receta | Se abre el detalle correspondiente | ✅ Probado en celular |
 | P20 | Notificación sin receta | Abrir una respuesta sin identificador de receta | Navega al Plan | ✅ Probado en celular |
 | P21 | Confirmar reemplazo | Planificar una receta en un horario ocupado | Se solicita confirmación | ✅ Probado en celular |
-| P22 | Formularios vacíos o inválidos | Revisar validaciones de acceso y registro | Los errores impiden guardar o iniciar sesión con datos inválidos | Verificado por revisión de código (sin prueba en celular) |
+| P22 | Formularios vacíos o inválidos | Revisar validaciones de acceso y registro | Los errores impiden guardar o iniciar sesión con datos inválidos | Verificado por revisión de código | ✅ Probado en celular | 
 | P23 | AsyncStorage con JSON corrupto | Revisar la recuperación ante datos JSON inválidos | Registra error y usa valores predeterminados | Verificado por revisión de código (sin prueba en celular) |
 | P24 | APK instalado | Instalar el APK de vista previa y abrir la app | La aplicación arranca desde el APK instalado | ✅ Probado en celular |
 | P25 | Valoración personal | Registrar una preparación con estrellas y revisar Historial y Detalle | Se conserva la puntuación y el promedio personal coincide | ✅ Probado en celular |
 | P26 | Búsqueda por ingrediente | Buscar `chicken_breast` y `chicken breast`; probar vacío y sin conexión con reintento; abrir una receta con una alergia marcada | Muestra resultados, estado vacío y error con reintento; el aviso de alergia aparece en el Detalle de la receta | ✅ Probado en celular |
 | P27 | Diseño adaptable | Recorrer Inicio, Plan, Historial y modales en 320–360 dp y con ancho de 840 dp simulado en un celular físico (Opciones de desarrollador → Ancho mínimo) | Controles legibles, contenido desplazable y listas adaptadas | ✅ Probado en celular (pantalla ancha simulada a 840 dp) |
-| P28 | Registro y acceso con contraseña correcta | Crear una cuenta y luego iniciar sesión con el mismo correo y contraseña | Se crea la credencial local y el acceso se completa | Pendiente de prueba en celular |
-| P29 | Contraseña incorrecta | Intentar iniciar sesión con un correo registrado y una contraseña distinta | El acceso se rechaza con el mensaje genérico | Pendiente de prueba en celular |
-| P30 | Correo no registrado | Intentar iniciar sesión con un correo que no tiene credencial | El acceso se rechaza con el mismo mensaje genérico | Pendiente de prueba en celular |
-| P31 | Editar nombre | Cambiar el nombre en Perfil, cerrar sesión, volver a ingresar y comprobar que el saludo muestra el nombre editado | El nombre editado se conserva y aparece en el saludo tras iniciar sesión | Pendiente de prueba en celular |
+| P28 | Registro y acceso con contraseña correcta | Crear una cuenta y luego iniciar sesión con el mismo correo y contraseña | Se crea la credencial local y el acceso se completa | ✅ Probado en celular |
+| P29 | Contraseña incorrecta | Intentar iniciar sesión con un correo registrado y una contraseña distinta | El acceso se rechaza con el mensaje genérico | ✅ Probado en celular |
+| P30 | Correo no registrado | Intentar iniciar sesión con un correo que no tiene credencial | El acceso se rechaza con el mismo mensaje genérico | ✅ Probado en celular |
+| P31 | Editar nombre | Cambiar el nombre en Perfil, cerrar sesión, volver a ingresar y comprobar que el saludo muestra el nombre editado | El nombre editado se conserva y aparece en el saludo tras iniciar sesión | ✅ Probado en celular |
 
 ## Evidencias
 
