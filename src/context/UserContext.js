@@ -87,13 +87,12 @@ export function UserProvider({ children }) {
 
     /**
      * Inicia sesión. Si el correo ya usó la app, recupera sus favoritos y preferencias.
-     * Con isNewAccount (registro) se empieza desde cero.
      */
     const signIn = useCallback(
-        async ({ name, email, isNewAccount = false }) => {
+        async ({ name, email }) => {
             authChanged.current = true;
             const cleanEmail = email.trim();
-            const data = isNewAccount ? DEFAULT_USER_DATA : await loadUserData(cleanEmail);
+            const data = await loadUserData(cleanEmail);
             if (userEmail && userEmail.trim().toLowerCase() !== cleanEmail.toLowerCase()) {
                 await notificationService.cancelAllReminders(userEmail);
             }

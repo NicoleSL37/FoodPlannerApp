@@ -282,6 +282,9 @@ Desde **Configuración → Diagnóstico → Ver registro de eventos** se puede c
 | P25 | Valoración personal | Registrar una preparación con estrellas y revisar Historial y Detalle | Se conserva la puntuación y el promedio personal coincide | ✅ Probado en celular |
 | P26 | Búsqueda por ingrediente | Buscar `chicken_breast` y `chicken breast`; probar vacío y sin conexión con reintento; abrir una receta con una alergia marcada | Muestra resultados, estado vacío y error con reintento; el aviso de alergia aparece en el Detalle de la receta | ✅ Probado en celular |
 | P27 | Diseño adaptable | Recorrer Inicio, Plan, Historial y modales en 320–360 dp y con ancho de 840 dp simulado en un celular físico (Opciones de desarrollador → Ancho mínimo) | Controles legibles, contenido desplazable y listas adaptadas | ✅ Probado en celular (pantalla ancha simulada a 840 dp) |
+| P28 | Registro y acceso con contraseña correcta | Crear una cuenta y luego iniciar sesión con el mismo correo y contraseña | Se crea la credencial local y el acceso se completa | Pendiente de prueba en celular |
+| P29 | Contraseña incorrecta | Intentar iniciar sesión con un correo registrado y una contraseña distinta | El acceso se rechaza con el mensaje genérico | Pendiente de prueba en celular |
+| P30 | Correo no registrado | Intentar iniciar sesión con un correo que no tiene credencial | El acceso se rechaza con el mismo mensaje genérico | Pendiente de prueba en celular |
 
 ## Evidencias
 
@@ -396,7 +399,7 @@ Las pruebas cubren validadores, utilidades del plan, filtros y mapeo de recetas.
 
 ## Limitaciones y mejoras futuras
 
-- La autenticación es local y simulada: el inicio de sesión no verifica la contraseña contra un registro y no existe backend.
+- La contraseña se verifica localmente con un hash SHA-256 y una sal guardados en AsyncStorage; no hay backend ni recuperación de contraseña. Este mecanismo no equivale a seguridad real.
 - Las notificaciones son locales; la app no implementa notificaciones push remotas.
 - La entrega puede depender de los permisos del sistema y de restricciones de ahorro de batería del dispositivo.
 - Los horarios de comidas son fijos en `src/data/mealSlots.js`.

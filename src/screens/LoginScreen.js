@@ -4,7 +4,8 @@ import { UserContext } from '../context/UserContext';
 import { validateEmail, validatePassword, nameFromEmail } from '../utils/validators';
 import { colors } from '../theme/colors';
 import { Screen, BrandLogo, FormInput, PrimaryButton } from '../components';
-import { logger } from '../utils/logger';
+import { logger, maskEmail } from '../utils/logger';
+import { verifyCredential } from '../storage/credentialStorage';
 
 export default function LoginScreen({ navigation }) {
     const { signIn } = useContext(UserContext);
@@ -27,12 +28,18 @@ export default function LoginScreen({ navigation }) {
 
         setSubmitting(true);
         try {
+            const cleanEmail = email.trim();
+            if (!await verifyCredential(cleanEmail, password)) {
+                logger.warn('autenticacion', `Inicio de sesión fallido para ${maskEmail(cleanEmail)}.`);
+                setErrors((prev) => ({ ...prev, password: 'Correo o contraseña incorrectos' }));
+                return;
+            }
             // Guarda la sesión y recupera los favoritos y preferencias de este correo (si ya usó la app)
-            await signIn({ name: nameFromEmail(email), email: email.trim() });
+            await signIn({ name: nameFromEmail(cleanEmail), email: cleanEmail });
             // replace: el usuario no puede volver al login con el botón "atrás".
             navigation.replace('MainTabs');
         } catch (error) {
-            logger.error('app', 'No se pudo iniciar la sesión.', error);
+            logger.error('app', 'No se pudo verificar la credencial o iniciar la sesión.');
             setErrors((prev) => ({ ...prev, password: 'No se pudo iniciar sesión. Inténtalo de nuevo.' }));
         } finally {
             setSubmitting(false);

@@ -10,7 +10,8 @@ import {
 } from '../utils/validators';
 import { colors } from '../theme/colors';
 import { Screen, BrandLogo, FormInput, PrimaryButton } from '../components';
-import { logger } from '../utils/logger';
+import { logger, maskEmail } from '../utils/logger';
+import { createCredential, hasCredential } from '../storage/credentialStorage';
 
 export default function RegisterScreen({ navigation }) {
   const { signIn } = useContext(UserContext);
@@ -41,12 +42,21 @@ export default function RegisterScreen({ navigation }) {
 
     setSubmitting(true);
     try {
-      // Cuenta nueva: guarda la sesión y empieza con preferencias en blanco
-      await signIn({ name: form.name.trim(), email: form.email.trim(), isNewAccount: true });
+      const cleanEmail = form.email.trim();
+      if (await hasCredential(cleanEmail)) {
+        setErrors((prev) => ({ ...prev, email: 'Ya existe una cuenta con ese correo' }));
+        return;
+      }
+      if (!await createCredential(cleanEmail, form.password)) {
+        throw new Error('No se pudo guardar la credencial local.');
+      }
+      logger.info('autenticacion', `Registro local creado para ${maskEmail(cleanEmail)}.`);
+      // Los datos se recuperan por correo; un registro no borra preferencias ni recetas existentes.
+      await signIn({ name: form.name.trim(), email: cleanEmail });
       // Pasa al cuestionario de onboarding (dieta -> alergias)
       navigation.navigate('DietaryPreferences', { mode: 'onboarding' });
     } catch (error) {
-      logger.error('app', 'No se pudo crear la cuenta local.', error);
+      logger.error('app', 'No se pudo crear la cuenta local.');
       Alert.alert('No se pudo crear la cuenta', 'Revisa los datos e inténtalo de nuevo.');
     } finally {
       setSubmitting(false);
