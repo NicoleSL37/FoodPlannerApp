@@ -279,8 +279,8 @@ Desde **Configuración → Diagnóstico → Ver registro de eventos** se puede c
 | P22 | Formularios vacíos o inválidos | Revisar validaciones de acceso y registro | Los errores impiden guardar o iniciar sesión con datos inválidos | Verificado por revisión de código (sin prueba en celular) |
 | P23 | AsyncStorage con JSON corrupto | Revisar la recuperación ante datos JSON inválidos | Registra error y usa valores predeterminados | Verificado por revisión de código (sin prueba en celular) |
 | P24 | APK instalado | Instalar el APK de vista previa y abrir la app | La aplicación arranca desde el APK instalado | ✅ Probado en celular |
-| P25 | Valoración personal | Registrar una preparación con estrellas y revisar Historial y Detalle | Se conserva la puntuación y el promedio personal coincide | Pendiente de prueba en celular |
-| P26 | Búsqueda por ingrediente | Buscar `chicken_breast`, reintentar con error y cambiar dieta/alergias | Carga, error, vacío y resultados respetan las preferencias disponibles | Pendiente de prueba en celular |
+| P25 | Valoración personal | Registrar una preparación con estrellas y revisar Historial y Detalle | Se conserva la puntuación y el promedio personal coincide | Pendiente de prueba en celular | ✅ Probado en celular |
+| P26 | Búsqueda por ingrediente | Buscar `chicken_breast` y `chicken breast`; probar vacío y sin conexión con reintento; abrir una receta con una alergia marcada | Muestra resultados, estado vacío y error con reintento; el aviso de alergia aparece en el Detalle de la receta | ✅ Probado en celular |
 | P27 | Diseño adaptable | Recorrer Inicio, Plan, Historial y modales en 320–360 dp y en tablet | Controles legibles, contenido desplazable y listas centradas/adaptadas | Pendiente de prueba en celular |
 
 ## Evidencias
