@@ -374,6 +374,18 @@ El perfil `development` usa un cliente de desarrollo. `preview` distribuye un AP
 
 ## Descarga del APK
 
+**APK de Android (versión final):** [FoodPlanner v1.0.0 en GitHub Releases](https://github.com/NicoleSL37/FoodPlannerApp/releases/tag/v1.0.0)
+
+Para instalarlo: descarga `FoodPlanner-v1.0.0.apk` desde "Assets", ábrelo en un teléfono Android y permite la instalación de apps externas si el sistema lo pide.
+
+También está disponible el [build en EAS](https://expo.dev/accounts/nicolesl37/projects/FoodPlannerApp/builds/f8de36ed-e4c5-4d74-a3ad-a77c0f660efd), que puede caducar con el tiempo.
+
+Para generar un APK propio desde el código:
+
+```bash
+eas build --platform android --profile preview
+```
+
 Genera un APK de vista previa con:
 
 ```bash
