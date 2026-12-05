@@ -78,7 +78,7 @@ const hasGluten = (text) => GLUTEN_RE.test(text.replace(NOT_GLUTEN_RE, ' '));
 
 /** Alérgenos estimados a partir de los nombres de los ingredientes. */
 export function inferAllergens(ingredientNames) {
-    const text = joinNames(ingredientNames);
+    const text = joinNames(Array.isArray(ingredientNames) ? ingredientNames : []);
     const found = [];
     if (hasDairy(text)) found.push('Lactosa');
     if (hasGluten(text)) found.push('Gluten');
@@ -92,7 +92,7 @@ export function inferAllergens(ingredientNames) {
 export function inferDiets(category, ingredientNames) {
     if (category === 'Vegan') return ['Tradicional', 'Pescatariano', 'Vegetariano', 'Vegano'];
 
-    const text = joinNames(ingredientNames);
+    const text = joinNames(Array.isArray(ingredientNames) ? ingredientNames : []);
     const forcedVegetarian = category === 'Vegetarian';
     const hasMeat = !forcedVegetarian && (MEAT_CATEGORIES.includes(category) || MEAT_RE.test(text));
     const hasSeafood = !forcedVegetarian && (category === 'Seafood' || FISH_RE.test(text));
@@ -116,7 +116,7 @@ export function inferDietsFromCategory(category) {
 
 /** Convierte el texto de instrucciones de la API en una lista de pasos. */
 export function splitInstructions(text) {
-    if (!text || !text.trim()) return [];
+    if (typeof text !== 'string' || !text.trim()) return [];
 
     let steps = text
         .split(/\r?\n+/)

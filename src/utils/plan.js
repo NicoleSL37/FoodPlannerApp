@@ -52,13 +52,13 @@ export function getMealDateTime(key, slotId) {
 }
 
 /** Del plan solo se guarda lo necesario para mostrar la tarjeta; el detalle completo se pide a la API. */
-export const toPlanMeal = (recipe) => ({
+export const toPlanMeal = (recipe) => recipe && typeof recipe === 'object' ? ({
     id: recipe.id,
     title: recipe.title,
     image: recipe.image || null,
     category: recipe.category || '',
     icon: recipe.icon || 'coffee',
-});
+}) : null;
 
 /** Cuántas de las comidas del día ya tienen receta. */
 export const countPlanned = (dayPlan) => MEAL_SLOTS.filter((slot) => dayPlan && dayPlan[slot.id]).length;
