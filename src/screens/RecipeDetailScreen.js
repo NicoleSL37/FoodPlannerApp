@@ -329,9 +329,10 @@ export default function RecipeDetailScreen({ route, navigation }) {
 }
 
 const styles = StyleSheet.create({
-  personalRating: { marginTop: 10 },
+  personalRating: { marginTop: 10, marginBottom: 16 },
   translateRow: {
     marginTop: 16,
+    marginBottom: 16,
     alignItems: 'flex-start',
     gap: 6,
   },
