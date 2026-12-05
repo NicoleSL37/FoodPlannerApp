@@ -7,7 +7,6 @@ import {
     FlatList,
     Platform,
   Alert,
-  useWindowDimensions,
 } from 'react-native';
 import { File } from 'expo-file-system';
 import { Feather } from '@expo/vector-icons';
@@ -18,6 +17,7 @@ import { MEAL_SLOTS } from '../data/mealSlots';
 import { formatTimestamp } from '../utils/plan';
 import { RecipeImage, Screen, ScreenHeader, StarRating } from '../components';
 import { logger } from '../utils/logger';
+import useColumns from '../hooks/useColumns';
 
 const warnedPhotoRecords = new Set();
 
@@ -91,8 +91,7 @@ const HistoryCard = React.memo(function HistoryCard({ item, onRemove }) {
 
 export default function HistoryScreen({ navigation }) {
   const [activeTab, setActiveTab] = useState('Plan Semanal');
-  const { width } = useWindowDimensions();
-  const wideLayout = width >= 700;
+  const columns = useColumns();
 
   // El historial vive en UserContext y se guarda en AsyncStorage (por usuario)
   const { history, removeHistory } = useContext(UserContext);
@@ -142,9 +141,9 @@ export default function HistoryScreen({ navigation }) {
       </View>
 
       <FlatList
-        key={wideLayout ? 'history-grid' : 'history-list'}
-        numColumns={wideLayout ? 2 : 1}
-        columnWrapperStyle={wideLayout ? styles.historyColumns : undefined}
+        key={`cols-${columns}`}
+        numColumns={columns}
+        columnWrapperStyle={columns > 1 ? styles.historyColumns : undefined}
         style={styles.list}
         data={filteredHistory}
         keyExtractor={(item) => item.id}
@@ -162,7 +161,7 @@ export default function HistoryScreen({ navigation }) {
             <Text style={styles.emptySubtitle}>Aún no tienes registros en esta categoría. ¡Cocina una receta y captura tu foto!</Text>
           </View>
         )}
-        contentContainerStyle={styles.listContent}
+        contentContainerStyle={[styles.listContent, columns > 1 && styles.wideListContent]}
         showsVerticalScrollIndicator={false}
         initialNumToRender={5}
         removeClippedSubviews={Platform.OS === 'android'}
@@ -173,6 +172,7 @@ export default function HistoryScreen({ navigation }) {
 
 const styles = StyleSheet.create({
   historyColumns: { gap: 14 },
+  wideListContent: { paddingHorizontal: 7 },
   filterWrapper: {
     paddingHorizontal: 20,
     paddingBottom: 12,

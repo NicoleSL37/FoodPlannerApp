@@ -2,7 +2,6 @@ import React, { useContext, useEffect, useRef } from 'react';
 import { createNavigationContainerRef, DefaultTheme, NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { useWindowDimensions } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import * as Notifications from 'expo-notifications';
 import { logger } from '../utils/logger';
@@ -41,8 +40,6 @@ const TABS = [
 ];
 
 function MainTabs() {
-    const { width } = useWindowDimensions();
-    const wideLayout = width >= 700;
     return (
         <Tab.Navigator
             screenOptions={{
@@ -53,7 +50,6 @@ function MainTabs() {
                     height: 60,
                     paddingBottom: 8,
                     paddingTop: 6,
-                    ...(wideLayout ? { width: '100%', maxWidth: 680, alignSelf: 'center' } : {}),
                 },
                 tabBarActiveTintColor: colors.primary,
                 tabBarInactiveTintColor: colors.text,

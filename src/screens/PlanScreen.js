@@ -267,7 +267,7 @@ export default function PlanScreen({ navigation, route }) {
 }
 
 const styles = StyleSheet.create({
-    wideScrollContent: { width: '100%', maxWidth: 600, alignSelf: 'center' },
+    wideScrollContent: { width: '100%', maxWidth: 1100, alignSelf: 'center' },
     mealThumb: {
         overflow: 'hidden',
     },

@@ -29,6 +29,7 @@ export default function DietaryPreferencesScreen({ route, navigation }) {
 
   return (
     <OnboardingStep
+      maxContentWidth={480}
       step={1}
       showDots={!isEdit}
       title="¿Sigues alguna dieta especial?"

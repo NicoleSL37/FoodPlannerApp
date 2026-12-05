@@ -46,6 +46,7 @@ export default function AllergiesScreen({ route, navigation }) {
 
   return (
     <OnboardingStep
+      maxContentWidth={480}
       step={2}
       showDots={!isEdit}
       title="¿Tienes alergias o intolerancias?"

@@ -20,10 +20,11 @@ export default function OnboardingStep({
     onNext,
     feedbackLabel = 'Seleccionado: ',
     feedback,
+    maxContentWidth,
     children,
 }) {
     return (
-        <Screen style={styles.root}>
+        <Screen maxContentWidth={maxContentWidth} style={styles.root}>
             {showDots && (
                 <View style={styles.dotsRow}>
                     {Array.from({ length: totalSteps }, (_, i) => (

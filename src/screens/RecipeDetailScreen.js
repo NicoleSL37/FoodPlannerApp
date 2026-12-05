@@ -7,6 +7,7 @@ import {
   ScrollView,
   Alert,
   ActivityIndicator,
+  useWindowDimensions,
 } from 'react-native';
 import { Feather, Ionicons } from '@expo/vector-icons';
 import { UserContext } from '../context/UserContext';
@@ -23,6 +24,8 @@ import { getMealReminderDate } from '../services/notificationService';
 import { logger } from '../utils/logger';
 
 export default function RecipeDetailScreen({ route, navigation }) {
+  const { width } = useWindowDimensions();
+  const wideLayout = width >= 700;
   const { toggleFavorite, isFavorite, allergies, addViewed, plan, setMeal, history } = useContext(UserContext);
   const [planModalVisible, setPlanModalVisible] = useState(false);
 
@@ -162,7 +165,7 @@ export default function RecipeDetailScreen({ route, navigation }) {
         </View>
 
         {/* Tarjeta Principal de Información */}
-        <View style={styles.mainInfoCard}>
+        <View style={[styles.mainInfoCard, wideLayout && styles.wideMainInfoCard]}>
           <Text style={styles.recipeTitle}>{titleText}</Text>
           {averageRating !== null ? (
             <View style={styles.personalRating}>
@@ -329,6 +332,7 @@ export default function RecipeDetailScreen({ route, navigation }) {
 }
 
 const styles = StyleSheet.create({
+  wideMainInfoCard: { width: '100%', maxWidth: 720, alignSelf: 'center' },
   personalRating: { marginTop: 10, marginBottom: 16 },
   translateRow: {
     marginTop: 16,

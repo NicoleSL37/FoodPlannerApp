@@ -11,9 +11,11 @@ import { colors } from '../theme/colors';
 import { Screen, Chip, EmptyState, RecipeCard } from '../components';
 import { categoryLabel } from '../data/categories';
 import { areaLabel } from '../data/areas';
+import useColumns from '../hooks/useColumns';
 
 export default function FavoritesScreen({ navigation }) {
     const { favorites, toggleFavorite } = useContext(UserContext);
+    const columns = useColumns();
     const [activeFilter, setActiveFilter] = useState('Todas');
     const handleOpenRecipe = useCallback((recipe) => {
         navigation.navigate('RecipeDetail', { recipeId: recipe.id, recipe });
@@ -66,23 +68,28 @@ export default function FavoritesScreen({ navigation }) {
                 )}
 
                 {/* Lista de Recetas Favoritas */}
-                <View style={styles.recipesList}>
+                <View style={[styles.recipesList, columns > 1 && styles.recipesGrid]}>
                     {filteredRecipes.length > 0 ? (
-                        filteredRecipes.map((recipe) => (
-                            <RecipeCard
-                                key={recipe.id}
-                                recipe={recipe}
-                                title={recipe.title}
-                                image={recipe.image}
-                                icon={recipe.icon}
-                                tag={areaLabel(recipe.area)}
-                                category={categoryLabel(recipe.category)}
-                                meta={recipe.ingredients.length > 0 ? `${recipe.ingredients.length} ingredientes` : null}
-                                isFavorite
-                                onToggleFavorite={toggleFavorite}
-                                onViewRecipe={handleOpenRecipe}
-                            />
-                        ))
+                        filteredRecipes.map((recipe) => {
+                            const card = (
+                                <RecipeCard
+                                    key={recipe.id}
+                                    recipe={recipe}
+                                    title={recipe.title}
+                                    image={recipe.image}
+                                    icon={recipe.icon}
+                                    tag={areaLabel(recipe.area)}
+                                    category={categoryLabel(recipe.category)}
+                                    meta={recipe.ingredients.length > 0 ? `${recipe.ingredients.length} ingredientes` : null}
+                                    isFavorite
+                                    onToggleFavorite={toggleFavorite}
+                                    onViewRecipe={handleOpenRecipe}
+                                />
+                            );
+                            return columns > 1 ? (
+                                <View key={recipe.id} style={[styles.recipeCell, { width: `${100 / columns}%` }]}>{card}</View>
+                            ) : card;
+                        })
                     ) : (
                         <EmptyState
                             icon="heart"
@@ -149,4 +156,11 @@ const styles = StyleSheet.create({
         paddingHorizontal: 20,
         gap: 14,
     },
+    recipesGrid: {
+        flexDirection: 'row',
+        flexWrap: 'wrap',
+        paddingHorizontal: 8,
+        gap: 0,
+    },
+    recipeCell: { paddingHorizontal: 8 },
 });

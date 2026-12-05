@@ -6,7 +6,6 @@ import {
     TextInput,
     TouchableOpacity,
     ScrollView,
-    useWindowDimensions,
 } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { UserContext } from '../context/UserContext';
@@ -17,13 +16,14 @@ import { areaLabel } from '../data/areas';
 import { filterRecipes, describePreferences } from '../utils/recipeFilters';
 import { useRecipes } from '../hooks/useRecipes';
 import useDebouncedValue from '../hooks/useDebouncedValue';
+import useColumns from '../hooks/useColumns';
 
 export default function HomeScreen({ navigation }) {
     const { userName, dietaryPreference, allergies, toggleFavorite, isFavorite, viewed, clearViewed } = useContext(UserContext);
     const [selectedCategory, setSelectedCategory] = useState(DEFAULT_CATEGORY);
     const [query, setQuery] = useState('');
     const [searchMode, setSearchMode] = useState('name');
-    const { width: windowWidth } = useWindowDimensions();
+    const columns = useColumns();
 
     // Esperamos a que el usuario deje de escribir antes de llamar a la API
     const debouncedQuery = useDebouncedValue(query.trim(), 500);
@@ -42,7 +42,6 @@ export default function HomeScreen({ navigation }) {
     const preferencesText = describePreferences(dietaryPreference, allergies);
     const hasAllergies = allergies.some((a) => a !== 'Ninguna');
     const isSearching = debouncedQuery.length > 0;
-    const isWide = windowWidth >= 700;
     const handleOpenRecipe = useCallback((recipe) => {
         navigation.navigate('RecipeDetail', { recipeId: recipe.id, recipe });
     }, [navigation]);
@@ -76,8 +75,9 @@ export default function HomeScreen({ navigation }) {
                 />
             );
         }
-        return <View style={[styles.recipeGrid, isWide && styles.recipeGridWide]}>{visibleRecipes.map((recipe) => (
-            <View key={recipe.id} style={isWide ? styles.recipeGridCell : undefined}><RecipeCard
+        return <View style={columns > 1 ? styles.recipeGrid : undefined}>{visibleRecipes.map((recipe) => {
+            const card = <RecipeCard
+                key={recipe.id}
                 recipe={recipe}
                 title={recipe.title}
                 image={recipe.image}
@@ -88,8 +88,11 @@ export default function HomeScreen({ navigation }) {
                 isFavorite={isFavorite(recipe.id)}
                 onToggleFavorite={toggleFavorite}
                 onViewRecipe={handleOpenRecipe}
-            /></View>
-        ))}</View>;
+            />;
+            return columns > 1 ? (
+                <View key={recipe.id} style={[styles.recipeGridCell, { width: `${100 / columns}%` }]}>{card}</View>
+            ) : card;
+        })}</View>;
     };
 
     return (
@@ -293,7 +296,6 @@ const styles = StyleSheet.create({
         fontWeight: '700',
         color: colors.primaryText,
     },
-    recipeGrid: { gap: 14 },
-    recipeGridWide: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' },
-    recipeGridCell: { width: '48.5%' },
+    recipeGrid: { flexDirection: 'row', flexWrap: 'wrap', marginHorizontal: -12 },
+    recipeGridCell: { paddingHorizontal: 8 },
 });

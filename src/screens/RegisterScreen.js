@@ -54,7 +54,7 @@ export default function RegisterScreen({ navigation }) {
   };
 
   return (
-    <Screen>
+    <Screen maxContentWidth={480}>
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={{ flex: 1 }}>
         <ScrollView
           contentContainerStyle={styles.scrollContent}

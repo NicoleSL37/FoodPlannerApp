@@ -1,15 +1,14 @@
 import React from 'react';
-import { View, StatusBar, StyleSheet, useWindowDimensions } from 'react-native';
+import { View, StatusBar, StyleSheet } from 'react-native';
 import { colors } from '../theme/colors';
 
 /**
- * Contenedor base de cada pantalla: fondo, StatusBar y ancho máximo centrado.
+ * Contenedor base de cada pantalla: fondo y StatusBar, con ancho máximo opcional.
  * Usa flex: 1 para adaptarse al alto real de cada dispositivo (sin alturas fijas).
  */
-export default function Screen({ children, style }) {
-    const { width } = useWindowDimensions();
+export default function Screen({ children, style, maxContentWidth }) {
     return (
-        <View style={[styles.root, { maxWidth: width >= 700 ? 680 : width }, style]}>
+        <View style={[styles.root, maxContentWidth ? { maxWidth: maxContentWidth } : null, style]}>
             <StatusBar barStyle="dark-content" backgroundColor={colors.background} />
             {children}
         </View>
