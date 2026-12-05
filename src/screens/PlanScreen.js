@@ -7,6 +7,7 @@ import {
     TouchableOpacity,
     ScrollView,
     Alert,
+    useWindowDimensions,
 } from 'react-native';
 import { Feather, Ionicons } from '@expo/vector-icons';
 import { UserContext } from '../context/UserContext';
@@ -20,6 +21,8 @@ import { getMealReminderDate } from '../services/notificationService';
 import { logger } from '../utils/logger';
 
 export default function PlanScreen({ navigation, route }) {
+    const { width } = useWindowDimensions();
+    const wideLayout = width >= 700;
     // El plan vive en UserContext y se guarda en AsyncStorage (por usuario)
     const { plan, setMeal, removeMeal, favorites, viewed, history, settings } = useContext(UserContext);
     const { status: notificationPermission } = usePermission('notifications');
@@ -133,7 +136,7 @@ export default function PlanScreen({ navigation, route }) {
     return (
         <Screen>
 
-            <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
+            <ScrollView contentContainerStyle={[styles.scrollContent, wideLayout && styles.wideScrollContent]} showsVerticalScrollIndicator={false}>
                 {/* Header */}
                 <View style={styles.header}>
                     <View>
@@ -264,6 +267,7 @@ export default function PlanScreen({ navigation, route }) {
 }
 
 const styles = StyleSheet.create({
+    wideScrollContent: { width: '100%', maxWidth: 600, alignSelf: 'center' },
     mealThumb: {
         overflow: 'hidden',
     },

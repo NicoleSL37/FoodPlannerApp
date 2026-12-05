@@ -1,5 +1,5 @@
 import React from 'react';
-import { FlatList, Image, Modal, Pressable, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { FlatList, Image, Modal, Pressable, StyleSheet, Text, TouchableOpacity, View, useWindowDimensions } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { colors } from '../theme/colors';
 import { categoryLabel } from '../data/categories';
@@ -10,10 +10,11 @@ import EmptyState from './EmptyState';
  * Props: visible, title, recipes [{ ...receta, source }], onClose, onSelect(receta)
  */
 export default function PickRecipeModal({ visible, title, recipes, onClose, onSelect }) {
+    const { width } = useWindowDimensions();
     return (
         <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
             <Pressable style={styles.overlay} onPress={onClose}>
-                <Pressable style={styles.sheet} onPress={() => {}}>
+                <Pressable style={[styles.sheet, width >= 700 && styles.wideSheet]} onPress={() => {}}>
                     <View style={styles.handle} />
                     <Text style={styles.title}>{title}</Text>
                     <Text style={styles.subtitle}>Elige entre tus favoritas y las que viste hace poco</Text>
@@ -57,6 +58,7 @@ export default function PickRecipeModal({ visible, title, recipes, onClose, onSe
 }
 
 const styles = StyleSheet.create({
+    wideSheet: { maxWidth: 560 },
     overlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.35)', justifyContent: 'flex-end' },
     sheet: {
         backgroundColor: colors.background,

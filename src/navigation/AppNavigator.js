@@ -1,7 +1,8 @@
 import React, { useContext, useEffect, useRef } from 'react';
-import { createNavigationContainerRef, NavigationContainer } from '@react-navigation/native';
+import { createNavigationContainerRef, DefaultTheme, NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { useWindowDimensions } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import * as Notifications from 'expo-notifications';
 import { logger } from '../utils/logger';
@@ -27,6 +28,10 @@ import DiagnosticsScreen from '../screens/DiagnosticsScreen';
 const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
 export const navigationRef = createNavigationContainerRef();
+const navigationTheme = {
+    ...DefaultTheme,
+    colors: { ...DefaultTheme.colors, background: colors.background },
+};
 
 const TABS = [
     { name: 'HomeTab', component: HomeScreen, label: 'Inicio', icon: 'home' },
@@ -36,6 +41,8 @@ const TABS = [
 ];
 
 function MainTabs() {
+    const { width } = useWindowDimensions();
+    const wideLayout = width >= 700;
     return (
         <Tab.Navigator
             screenOptions={{
@@ -46,6 +53,7 @@ function MainTabs() {
                     height: 60,
                     paddingBottom: 8,
                     paddingTop: 6,
+                    ...(wideLayout ? { width: '100%', maxWidth: 680, alignSelf: 'center' } : {}),
                 },
                 tabBarActiveTintColor: colors.primary,
                 tabBarInactiveTintColor: colors.text,
@@ -113,7 +121,7 @@ export default function AppNavigator() {
 
     // Con sesión guardada se entra directo a la app; sin sesión, al Login
     return (
-        <NavigationContainer ref={navigationRef}>
+        <NavigationContainer ref={navigationRef} theme={navigationTheme}>
             <Stack.Navigator initialRouteName={userEmail ? 'MainTabs' : 'Login'} screenOptions={{ headerShown: false }}>
                 <Stack.Screen name="Login" component={LoginScreen} />
                 <Stack.Screen name="Register" component={RegisterScreen} />

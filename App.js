@@ -1,8 +1,10 @@
 import React, { useEffect } from 'react';
+import { View } from 'react-native';
 import { UserProvider } from './src/context/UserContext';
 import AppNavigator, { navigationRef } from './src/navigation/AppNavigator';
 import ErrorBoundary from './src/components/ErrorBoundary';
 import { logger } from './src/utils/logger';
+import { colors } from './src/theme/colors';
 
 const errorUtils = global.ErrorUtils;
 if (errorUtils && !errorUtils.__foodPlannerLoggerInstalled) {
@@ -20,10 +22,12 @@ export default function App() {
     }, []);
 
     return (
-        <ErrorBoundary navigationRef={navigationRef}>
-            <UserProvider>
-                <AppNavigator />
-            </UserProvider>
-        </ErrorBoundary>
+        <View style={{ flex: 1, backgroundColor: colors.background }}>
+            <ErrorBoundary navigationRef={navigationRef}>
+                <UserProvider>
+                    <AppNavigator />
+                </UserProvider>
+            </ErrorBoundary>
+        </View>
     );
 }
