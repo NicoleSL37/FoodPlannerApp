@@ -47,7 +47,7 @@ export default function RegisterScreen({ navigation }) {
         setErrors((prev) => ({ ...prev, email: 'Ya existe una cuenta con ese correo' }));
         return;
       }
-      if (!await createCredential(cleanEmail, form.password)) {
+      if (!await createCredential(cleanEmail, form.password, form.name.trim())) {
         throw new Error('No se pudo guardar la credencial local.');
       }
       logger.info('autenticacion', `Registro local creado para ${maskEmail(cleanEmail)}.`);

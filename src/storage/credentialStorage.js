@@ -6,7 +6,9 @@ const SALT_BYTE_COUNT = 16;
 
 const normalizeEmail = (email) => String(email ?? '').toLowerCase().replace(/\s+/g, '');
 const credentialKey = (email) => `${CREDENTIAL_PREFIX}${normalizeEmail(email)}`;
-const isCredential = (value) => value && typeof value.salt === 'string' && typeof value.hash === 'string';
+const isCredential = (value) => value && typeof value === 'object' && !Array.isArray(value)
+    && typeof value.salt === 'string' && value.salt.length > 0
+    && typeof value.hash === 'string' && value.hash.length > 0;
 
 const bytesToHex = (bytes) => Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
 
@@ -19,20 +21,31 @@ export async function hasCredential(email) {
     return Boolean(isCredential(credential));
 }
 
-export async function createCredential(email, password) {
+export async function createCredential(email, password, name) {
     const cleanEmail = normalizeEmail(email);
-    if (!cleanEmail || typeof password !== 'string' || await hasCredential(cleanEmail)) return false;
+    const cleanName = typeof name === 'string' ? name.trim() : '';
+    if (!cleanEmail || !cleanName || typeof password !== 'string' || await hasCredential(cleanEmail)) return false;
 
     const salt = bytesToHex(await Crypto.getRandomBytesAsync(SALT_BYTE_COUNT));
     const hash = await hashPassword(salt, password);
-    return setJSON(credentialKey(cleanEmail), { salt, hash });
+    return setJSON(credentialKey(cleanEmail), { salt, hash, name: cleanName });
 }
 
 export async function verifyCredential(email, password) {
-    if (typeof password !== 'string') return false;
-    const credential = await getJSON(credentialKey(email), null);
-    if (!isCredential(credential)) return false;
+    if (typeof password !== 'string') return { ok: false };
+    try {
+        const credential = await getJSON(credentialKey(email), null);
+        if (!isCredential(credential)) return { ok: false };
+        if (Object.prototype.hasOwnProperty.call(credential, 'name') && typeof credential.name !== 'string') return { ok: false };
 
-    const hash = await hashPassword(credential.salt, password);
-    return hash === credential.hash;
+        const hash = await hashPassword(credential.salt, password);
+        if (hash !== credential.hash) return { ok: false };
+
+        return {
+            ok: true,
+            name: typeof credential.name === 'string' && credential.name.trim() ? credential.name.trim() : undefined,
+        };
+    } catch {
+        return { ok: false };
+    }
 }

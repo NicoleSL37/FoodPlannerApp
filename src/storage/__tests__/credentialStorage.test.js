@@ -25,27 +25,40 @@ describe('credentialStorage', () => {
     });
 
     test('crea una credencial con sal aleatoria y permite verificarla', async () => {
-        expect(await createCredential(' Persona @Ejemplo.com ', 'clave-segura')).toBe(true);
+        expect(await createCredential(' Persona @Ejemplo.com ', 'clave-segura', '  Nombre Registrado  ')).toBe(true);
 
         const raw = await AsyncStorage.getItem('@foodplanner/v1/credentials/persona@ejemplo.com');
         const saved = JSON.parse(raw);
-        expect(Object.keys(saved).sort()).toEqual(['hash', 'salt']);
+        expect(Object.keys(saved).sort()).toEqual(['hash', 'name', 'salt']);
         expect(saved.salt).toBe('ab'.repeat(16));
         expect(saved.hash).not.toContain('clave-segura');
+        expect(saved.name).toBe('Nombre Registrado');
         expect(Crypto.digestStringAsync).toHaveBeenCalledWith('SHA-256', `${saved.salt}clave-segura`);
         expect(await hasCredential('PERSONA@EJEMPLO.COM')).toBe(true);
-        expect(await verifyCredential('persona@ejemplo.com', 'clave-segura')).toBe(true);
+        expect(await verifyCredential('persona@ejemplo.com', 'clave-segura')).toEqual({ ok: true, name: 'Nombre Registrado' });
     });
 
     test('rechaza una contraseña incorrecta', async () => {
-        await createCredential('persona@ejemplo.com', 'clave-correcta');
+        await createCredential('persona@ejemplo.com', 'clave-correcta', 'Nombre');
 
-        expect(await verifyCredential('persona@ejemplo.com', 'clave-incorrecta')).toBe(false);
+        expect(await verifyCredential('persona@ejemplo.com', 'clave-incorrecta')).toEqual({ ok: false });
     });
 
     test('rechaza un correo sin credencial', async () => {
         expect(await hasCredential('nuevo@ejemplo.com')).toBe(false);
-        expect(await verifyCredential('nuevo@ejemplo.com', 'clave-segura')).toBe(false);
+        expect(await verifyCredential('nuevo@ejemplo.com', 'clave-segura')).toEqual({ ok: false });
         expect(Crypto.digestStringAsync).not.toHaveBeenCalled();
+    });
+
+    test('verifica una credencial anterior que todavía no guarda nombre', async () => {
+        const salt = 'sal-anterior';
+        const hash = await Crypto.digestStringAsync('SHA-256', `${salt}clave-anterior`);
+        await AsyncStorage.setItem(
+            '@foodplanner/v1/credentials/persona@ejemplo.com',
+            JSON.stringify({ salt, hash })
+        );
+
+        expect(await verifyCredential('persona@ejemplo.com', 'clave-anterior'))
+            .toEqual({ ok: true, name: undefined });
     });
 });

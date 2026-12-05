@@ -29,13 +29,14 @@ export default function LoginScreen({ navigation }) {
         setSubmitting(true);
         try {
             const cleanEmail = email.trim();
-            if (!await verifyCredential(cleanEmail, password)) {
+            const verification = await verifyCredential(cleanEmail, password);
+            if (!verification.ok) {
                 logger.warn('autenticacion', `Inicio de sesión fallido para ${maskEmail(cleanEmail)}.`);
                 setErrors((prev) => ({ ...prev, password: 'Correo o contraseña incorrectos' }));
                 return;
             }
             // Guarda la sesión y recupera los favoritos y preferencias de este correo (si ya usó la app)
-            await signIn({ name: nameFromEmail(cleanEmail), email: cleanEmail });
+            await signIn({ name: verification.name || nameFromEmail(cleanEmail), email: cleanEmail });
             // replace: el usuario no puede volver al login con el botón "atrás".
             navigation.replace('MainTabs');
         } catch (error) {
