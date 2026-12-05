@@ -16,7 +16,7 @@ jest.mock('expo-crypto', () => ({
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Crypto from 'expo-crypto';
-import { createCredential, hasCredential, verifyCredential } from '../credentialStorage';
+import { createCredential, hasCredential, updateCredentialName, verifyCredential } from '../credentialStorage';
 
 describe('credentialStorage', () => {
     beforeEach(async () => {
@@ -60,5 +60,21 @@ describe('credentialStorage', () => {
 
         expect(await verifyCredential('persona@ejemplo.com', 'clave-anterior'))
             .toEqual({ ok: true, name: undefined });
+    });
+
+    test('actualiza el nombre sin invalidar la contraseña', async () => {
+        await createCredential('persona@ejemplo.com', 'clave-segura', 'Nombre anterior');
+        const savedBefore = JSON.parse(await AsyncStorage.getItem('@foodplanner/v1/credentials/persona@ejemplo.com'));
+
+        expect(await updateCredentialName('persona@ejemplo.com', '  Nombre actualizado  ')).toBe(true);
+
+        const savedAfter = JSON.parse(await AsyncStorage.getItem('@foodplanner/v1/credentials/persona@ejemplo.com'));
+        expect(savedAfter).toEqual({ ...savedBefore, name: 'Nombre actualizado' });
+        expect(await verifyCredential('persona@ejemplo.com', 'clave-segura'))
+            .toEqual({ ok: true, name: 'Nombre actualizado' });
+    });
+
+    test('no actualiza el nombre si no existe la credencial', async () => {
+        expect(await updateCredentialName('nuevo@ejemplo.com', 'Nombre nuevo')).toBe(false);
     });
 });

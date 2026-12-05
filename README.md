@@ -47,6 +47,7 @@ El flujo completo es **buscar → detalle → guardar → planificar → registr
 
 - **Valoración personal:** permite asignar de una a cinco estrellas a cada preparación. Las valoraciones se conservan en el historial; el detalle muestra el promedio personal cuando existe.
 - **Filtro por ingrediente:** Inicio permite buscar por nombre o ingrediente. El ingrediente se escribe en inglés (`chicken_breast`); la aplicación no traduce automáticamente. En la búsqueda por ingrediente la API entrega datos resumidos, por lo que las alergias se avisan en el Detalle de la receta y no filtran la lista.
+- **Nombre de cuenta:** el nombre se puede editar desde Perfil y se conserva en la sesión local y en la credencial para los siguientes inicios de sesión.
 
 ### Checklist de la rúbrica
 
@@ -285,6 +286,7 @@ Desde **Configuración → Diagnóstico → Ver registro de eventos** se puede c
 | P28 | Registro y acceso con contraseña correcta | Crear una cuenta y luego iniciar sesión con el mismo correo y contraseña | Se crea la credencial local y el acceso se completa | Pendiente de prueba en celular |
 | P29 | Contraseña incorrecta | Intentar iniciar sesión con un correo registrado y una contraseña distinta | El acceso se rechaza con el mensaje genérico | Pendiente de prueba en celular |
 | P30 | Correo no registrado | Intentar iniciar sesión con un correo que no tiene credencial | El acceso se rechaza con el mismo mensaje genérico | Pendiente de prueba en celular |
+| P31 | Editar nombre | Cambiar el nombre en Perfil, cerrar sesión, volver a ingresar y comprobar que el saludo muestra el nombre editado | El nombre editado se conserva y aparece en el saludo tras iniciar sesión | Pendiente de prueba en celular |
 
 ## Evidencias
 

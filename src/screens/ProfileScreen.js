@@ -1,18 +1,25 @@
-import React, { useContext } from 'react';
+import React, { useContext, useState } from 'react';
 import {
     StyleSheet,
     Text,
     View,
     TouchableOpacity,
     ScrollView,
+    KeyboardAvoidingView,
+    Platform,
 } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { UserContext } from '../context/UserContext';
 import { colors } from '../theme/colors';
-import { Screen } from '../components';
+import { FormInput, PrimaryButton, Screen } from '../components';
+import { validateName } from '../utils/validators';
 
 export default function ProfileScreen({ navigation }) {
-    const { userName, userEmail, dietaryPreference, allergies, favorites, viewed, signOut } = useContext(UserContext);
+    const { userName, userEmail, dietaryPreference, allergies, favorites, viewed, signOut, updateUserName } = useContext(UserContext);
+    const [editingName, setEditingName] = useState(false);
+    const [nameDraft, setNameDraft] = useState('');
+    const [nameError, setNameError] = useState('');
+    const [savingName, setSavingName] = useState(false);
 
     const allergyCount = allergies.filter((a) => a !== 'Ninguna').length;
     const displayName = userName || 'Usuario';
@@ -48,10 +55,45 @@ export default function ProfileScreen({ navigation }) {
         navigation.navigate('Settings');
     };
 
+    const handleStartNameEdit = () => {
+        setNameDraft(displayName);
+        setNameError('');
+        setEditingName(true);
+    };
+
+    const handleCancelNameEdit = () => {
+        setEditingName(false);
+        setNameDraft('');
+        setNameError('');
+    };
+
+    const handleSaveName = async () => {
+        if (savingName) return;
+        const validationError = validateName(nameDraft);
+        setNameError(validationError);
+        if (validationError) return;
+
+        setSavingName(true);
+        try {
+            const updated = await updateUserName(nameDraft);
+            if (updated) {
+                setEditingName(false);
+                setNameDraft('');
+            } else {
+                setNameError('No se pudo guardar el nombre. Inténtalo de nuevo.');
+            }
+        } catch {
+            setNameError('No se pudo guardar el nombre. Inténtalo de nuevo.');
+        } finally {
+            setSavingName(false);
+        }
+    };
+
     return (
         <Screen>
 
-            <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
+            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={styles.keyboardAvoiding}>
+            <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
                 {/* Header Superior */}
                 <View style={styles.header}>
                     <View>
@@ -72,7 +114,48 @@ export default function ProfileScreen({ navigation }) {
                             <Feather name="check" size={10} color={colors.white} />
                         </View>
                     </View>
-                    <Text style={styles.userName}>{displayName}</Text>
+                    {editingName ? (
+                        <View style={styles.nameEditor}>
+                            <FormInput
+                                label="Nombre"
+                                icon="user"
+                                value={nameDraft}
+                                onChangeText={(value) => {
+                                    setNameDraft(value);
+                                    setNameError('');
+                                }}
+                                autoCapitalize="words"
+                                returnKeyType="done"
+                                onSubmitEditing={handleSaveName}
+                                error={nameError}
+                            />
+                            <View style={styles.nameEditActions}>
+                                <PrimaryButton title="Guardar" onPress={handleSaveName} disabled={savingName} style={styles.saveNameButton} />
+                                <TouchableOpacity
+                                    style={styles.cancelNameButton}
+                                    onPress={handleCancelNameEdit}
+                                    disabled={savingName}
+                                    accessibilityRole="button"
+                                    accessibilityLabel="Cancelar edición de nombre"
+                                >
+                                    <Text style={styles.cancelNameText}>Cancelar</Text>
+                                </TouchableOpacity>
+                            </View>
+                        </View>
+                    ) : (
+                        <View style={styles.nameDisplayRow}>
+                            <Text style={styles.userName}>{displayName}</Text>
+                            <TouchableOpacity
+                                style={styles.editNameButton}
+                                onPress={handleStartNameEdit}
+                                accessibilityRole="button"
+                                accessibilityLabel="Editar nombre"
+                            >
+                                <Feather name="edit-2" size={13} color={colors.primaryText} />
+                                <Text style={styles.editNameText}>Editar</Text>
+                            </TouchableOpacity>
+                        </View>
+                    )}
                     <Text style={styles.userEmail}>{displayEmail}</Text>
 
                     {/* Estadísticas rápidas (datos reales del usuario) */}
@@ -158,6 +241,7 @@ export default function ProfileScreen({ navigation }) {
                 </TouchableOpacity>
 
             </ScrollView>
+            </KeyboardAvoidingView>
         </Screen>
     );
 }
@@ -166,6 +250,7 @@ const styles = StyleSheet.create({
     scrollContent: {
         paddingBottom: 30,
     },
+    keyboardAvoiding: { flex: 1 },
     header: {
         flexDirection: 'row',
         justifyContent: 'space-between',
@@ -244,6 +329,35 @@ const styles = StyleSheet.create({
         fontWeight: '800',
         color: colors.text,
     },
+    nameDisplayRow: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'center',
+        flexWrap: 'wrap',
+        gap: 8,
+    },
+    editNameButton: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 4,
+        paddingVertical: 4,
+        paddingHorizontal: 6,
+    },
+    editNameText: { fontSize: 12, fontWeight: '700', color: colors.primaryText },
+    nameEditor: { width: '100%', marginTop: 2 },
+    nameEditActions: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+    saveNameButton: { flex: 1 },
+    cancelNameButton: {
+        minHeight: 48,
+        paddingHorizontal: 14,
+        alignItems: 'center',
+        justifyContent: 'center',
+        borderRadius: 16,
+        borderWidth: 1,
+        borderColor: colors.border,
+        backgroundColor: colors.background,
+    },
+    cancelNameText: { fontSize: 14, fontWeight: '700', color: colors.text },
     userEmail: {
         fontSize: 12,
         color: colors.primaryText,

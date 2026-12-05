@@ -31,6 +31,17 @@ export async function createCredential(email, password, name) {
     return setJSON(credentialKey(cleanEmail), { salt, hash, name: cleanName });
 }
 
+export async function updateCredentialName(email, name) {
+    const cleanName = typeof name === 'string' ? name.trim() : '';
+    if (!cleanName) return false;
+
+    const key = credentialKey(email);
+    const credential = await getJSON(key, null);
+    if (!isCredential(credential)) return false;
+
+    return setJSON(key, { ...credential, name: cleanName });
+}
+
 export async function verifyCredential(email, password) {
     if (typeof password !== 'string') return { ok: false };
     try {

@@ -3,6 +3,8 @@ import { toPlanMeal } from '../utils/plan';
 import { File } from 'expo-file-system';
 import * as notificationService from '../services/notificationService';
 import { logger, maskEmail } from '../utils/logger';
+import { validateName } from '../utils/validators';
+import { updateCredentialName } from '../storage/credentialStorage';
 import {
     DEFAULT_USER_DATA,
     MAX_HISTORY,
@@ -105,6 +107,29 @@ export function UserProvider({ children }) {
         },
         [applyUserData, userEmail]
     );
+
+    const updateUserName = useCallback(async (name) => {
+        const validationError = validateName(name);
+        if (validationError) {
+            logger.warn('perfil', 'Se rechazó un nombre de usuario inválido.');
+            return false;
+        }
+
+        const cleanName = name.trim();
+        setUserName(cleanName);
+        const [sessionSaved, credentialUpdated] = await Promise.all([
+            saveSession({ name: cleanName, email: userEmail }),
+            updateCredentialName(userEmail, cleanName),
+        ]);
+
+        if (sessionSaved && credentialUpdated) {
+            logger.info('perfil', `Nombre de cuenta actualizado para ${maskEmail(userEmail)}.`);
+            return true;
+        }
+
+        logger.warn('perfil', `No se pudo sincronizar el nombre de cuenta para ${maskEmail(userEmail)}.`);
+        return false;
+    }, [userEmail]);
 
     // Cierra sesión. Los datos siguen guardados en el celular para cuando vuelvas a entrar.
     const signOut = useCallback(() => {
@@ -229,11 +254,12 @@ export function UserProvider({ children }) {
             setMeal,
             removeMeal,
             signIn,
+            updateUserName,
             signOut,
         }),
         [
             isHydrated, userName, userEmail, dietaryPreference, allergies, favorites, viewed, plan, history, settings,
-            updateSetting, toggleFavorite, isFavorite, addViewed, clearViewed, setMeal, removeMeal, addHistory, removeHistory, signIn, signOut,
+            updateSetting, toggleFavorite, isFavorite, addViewed, clearViewed, setMeal, removeMeal, addHistory, removeHistory, signIn, updateUserName, signOut,
         ]
     );
 
