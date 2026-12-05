@@ -22,6 +22,9 @@ Proyecto del curso *Desarrollo de Aplicaciones Móviles* (proyecto 5 de la guía
 14. [Tecnologías](#tecnologías)
 15. [Roadmap](#roadmap)
 16. [Licencia](#licencia)
+17. [Proyecto final](#proyecto-final)
+18. [Descarga del APK](#descarga-del-apk)
+19. [Cómo ejecutar las pruebas](#cómo-ejecutar-las-pruebas)
 
 ## Descripción y propósito
 
@@ -36,6 +39,22 @@ Las pantallas actuales incluyen acceso y registro, selección de dieta y alergia
 | APF1 (semana 5) | ✅ Entregado y mejorado | Estructura e interfaz, componentes y props, estado, formularios validados y navegación |
 | APF2 (semana 10) | ✅ Entregado | Hooks, consumo de API, estados de carga/error/vacío, almacenamiento local, plan semanal, historial y traducción bajo demanda |
 | APF3 (semana 15) | ✅ Completado | Cámara y permisos, notificaciones locales, validaciones, manejo de errores y registro, integración global y documentación |
+| Final (semana 18) | ✅ Implementado | Valoración personal, búsqueda por ingrediente, diseño adaptable, pruebas unitarias y documentación final |
+
+## Proyecto final
+
+El flujo completo es **buscar → detalle → guardar → planificar → registrar preparación → recordatorio**. El recordatorio local acompaña la comida planificada; también se puede registrar una preparación desde Cocina Libre.
+
+- **Valoración personal:** permite asignar de una a cinco estrellas a cada preparación. Las valoraciones se conservan en el historial; el detalle muestra el promedio personal cuando existe.
+- **Filtro por ingrediente:** Inicio permite buscar por nombre o ingrediente. El ingrediente se escribe en inglés (`chicken_breast`); la aplicación no traduce automáticamente. Se aplican los filtros disponibles de dieta y alergias.
+
+### Checklist de la rúbrica
+
+- [x] **Arquitectura y organización (20 %):** estructura `src/`, hooks, componentes, servicios y utilidades documentados en [Arquitectura](#arquitectura).
+- [x] **Funcionalidad y alcance (25 %):** flujo y búsquedas descritos en [Funcionalidades](#funcionalidades) y esta sección.
+- [x] **Datos, persistencia y nativas (20 %):** AsyncStorage, cámara, fotos privadas y recordatorios locales en [Funcionalidad nativa](#funcionalidad-nativa), [Notificaciones](#notificaciones) y [Arquitectura](#arquitectura).
+- [x] **Interfaz, UX y diseño responsivo (15 %):** contenedor adaptable, accesibilidad y casos pendientes en [Casos de prueba APF3](#casos-de-prueba-apf3).
+- [x] **Despliegue, evidencias, documentación y sustentación (20 %):** [Evidencias](#evidencias), [Descarga del APK](#descarga-del-apk) y documentación del proyecto.
 
 ## Funcionalidades
 
@@ -260,6 +279,9 @@ Desde **Configuración → Diagnóstico → Ver registro de eventos** se puede c
 | P22 | Formularios vacíos o inválidos | Revisar validaciones de acceso y registro | Los errores impiden guardar o iniciar sesión con datos inválidos | Verificado por revisión de código (sin prueba en celular) |
 | P23 | AsyncStorage con JSON corrupto | Revisar la recuperación ante datos JSON inválidos | Registra error y usa valores predeterminados | Verificado por revisión de código (sin prueba en celular) |
 | P24 | APK instalado | Instalar el APK de vista previa y abrir la app | La aplicación arranca desde el APK instalado | ✅ Probado en celular |
+| P25 | Valoración personal | Registrar una preparación con estrellas y revisar Historial y Detalle | Se conserva la puntuación y el promedio personal coincide | Pendiente de prueba en celular |
+| P26 | Búsqueda por ingrediente | Buscar `chicken_breast`, reintentar con error y cambiar dieta/alergias | Carga, error, vacío y resultados respetan las preferencias disponibles | Pendiente de prueba en celular |
+| P27 | Diseño adaptable | Recorrer Inicio, Plan, Historial y modales en 320–360 dp y en tablet | Controles legibles, contenido desplazable y listas centradas/adaptadas | Pendiente de prueba en celular |
 
 ## Evidencias
 
@@ -282,34 +304,34 @@ Las capturas existentes están en `docs/capturas/`.
 
 ### APF3
 
-Las capturas esperadas se guardan en `docs/capturas/apf3/`. El [índice de evidencias](docs/capturas/apf3/README.md) describe cada nombre; las imágenes deben agregarse cuando estén disponibles.
+Las 24 capturas APF3 están disponibles en `docs/capturas/apf3/`; el [índice de evidencias](docs/capturas/apf3/README.md) también las muestra.
 
 | Captura esperada | Qué debe mostrar |
 | ---------------- | ---------------- |
-| [01-camara-vista-previa.png](docs/capturas/apf3/01-camara-vista-previa.png) | Vista previa de cámara en el registro |
-| [02-foto-capturada-repetir-usar.png](docs/capturas/apf3/02-foto-capturada-repetir-usar.png) | Foto capturada y opciones para repetir o usar |
-| [03-historial-con-foto.png](docs/capturas/apf3/03-historial-con-foto.png) | Registro del Historial con foto |
-| [04-permiso-camara-dialogo.png](docs/capturas/apf3/04-permiso-camara-dialogo.png) | Diálogo de permiso de cámara |
-| [05-permiso-camara-denegado.png](docs/capturas/apf3/05-permiso-camara-denegado.png) | Estado de cámara denegada |
-| [06-permiso-camara-ajustes-sistema.png](docs/capturas/apf3/06-permiso-camara-ajustes-sistema.png) | Ajustes del sistema para cámara |
-| [07-permiso-notificaciones-dialogo.png](docs/capturas/apf3/07-permiso-notificaciones-dialogo.png) | Diálogo de permiso de notificaciones |
-| [08-permiso-notificaciones-bloqueado.png](docs/capturas/apf3/08-permiso-notificaciones-bloqueado.png) | Aviso de permiso bloqueado y acceso a ajustes |
-| [09-configuracion-notificaciones.png](docs/capturas/apf3/09-configuracion-notificaciones.png) | Ajustes y acción de notificación de prueba |
-| [10-plan-con-recordatorio.png](docs/capturas/apf3/10-plan-con-recordatorio.png) | Comida planificada con indicador de recordatorio |
-| [11-notificacion-recordatorio.png](docs/capturas/apf3/11-notificacion-recordatorio.png) | Notificación local recibida |
-| [12-notificacion-abre-receta.png](docs/capturas/apf3/12-notificacion-abre-receta.png) | Receta abierta desde la notificación |
-| [13-diagnostico-configuracion.png](docs/capturas/apf3/13-diagnostico-configuracion.png) | Diagnóstico en Configuración |
-| [14-registro-eventos.png](docs/capturas/apf3/14-registro-eventos.png) | Lista de eventos recientes |
-| [15-registro-eventos-filtro-error.png](docs/capturas/apf3/15-registro-eventos-filtro-error.png) | Registro filtrado por errores |
-| [16-error-boundary.png](docs/capturas/apf3/16-error-boundary.png) | Pantalla de recuperación del ErrorBoundary |
-| [17-sin-conexion.png](docs/capturas/apf3/17-sin-conexion.png) | Mensaje por falta de conexión |
-| [18-validacion-hora-pasada.png](docs/capturas/apf3/18-validacion-hora-pasada.png) | Aviso para un horario ya pasado |
-| [19-flujo-buscar.png](docs/capturas/apf3/19-flujo-buscar.png) | Búsqueda de recetas en Inicio |
-| [20-flujo-detalle.png](docs/capturas/apf3/20-flujo-detalle.png) | Detalle de una receta |
-| [21-flujo-plan.png](docs/capturas/apf3/21-flujo-plan.png) | Receta planificada |
-| [22-flujo-registro-preparacion.png](docs/capturas/apf3/22-flujo-registro-preparacion.png) | Registro de preparación |
-| [23-flujo-historial.png](docs/capturas/apf3/23-flujo-historial.png) | Preparación en Historial |
-| [24-apk-instalado.png](docs/capturas/apf3/24-apk-instalado.png) | App abierta desde un APK instalado |
+| ![Vista previa de cámara](docs/capturas/apf3/01-camara-vista-previa.png) | Vista previa de cámara en el registro |
+| ![Foto capturada](docs/capturas/apf3/02-foto-capturada-repetir-usar.png) | Foto capturada y opciones para repetir o usar |
+| ![Historial con foto](docs/capturas/apf3/03-historial-con-foto.png) | Registro del Historial con foto |
+| ![Permiso de cámara](docs/capturas/apf3/04-permiso-camara-dialogo.png) | Diálogo de permiso de cámara |
+| ![Cámara denegada](docs/capturas/apf3/05-permiso-camara-denegado.png) | Estado de cámara denegada |
+| ![Ajustes de cámara](docs/capturas/apf3/06-permiso-camara-ajustes-sistema.png) | Ajustes del sistema para cámara |
+| ![Permiso de notificaciones](docs/capturas/apf3/07-permiso-notificaciones-dialogo.png) | Diálogo de permiso de notificaciones |
+| ![Notificaciones bloqueadas](docs/capturas/apf3/08-permiso-notificaciones-bloqueado.png) | Aviso de permiso bloqueado y acceso a ajustes |
+| ![Configuración de notificaciones](docs/capturas/apf3/09-configuracion-notificaciones.png) | Ajustes y acción de notificación de prueba |
+| ![Plan con recordatorio](docs/capturas/apf3/10-plan-con-recordatorio.png) | Comida planificada con indicador de recordatorio |
+| ![Notificación recibida](docs/capturas/apf3/11-notificacion-recordatorio.png) | Notificación local recibida |
+| ![Receta desde notificación](docs/capturas/apf3/12-notificacion-abre-receta.png) | Receta abierta desde la notificación |
+| ![Diagnóstico](docs/capturas/apf3/13-diagnostico-configuracion.png) | Diagnóstico en Configuración |
+| ![Registro de eventos](docs/capturas/apf3/14-registro-eventos.png) | Lista de eventos recientes |
+| ![Filtro de errores](docs/capturas/apf3/15-registro-eventos-filtro-error.png) | Registro filtrado por errores |
+| ![Error recuperable](docs/capturas/apf3/16-error-boundary.png) | Pantalla de recuperación del ErrorBoundary |
+| ![Sin conexión](docs/capturas/apf3/17-sin-conexion.png) | Mensaje por falta de conexión |
+| ![Horario pasado](docs/capturas/apf3/18-validacion-hora-pasada.png) | Aviso para un horario ya pasado |
+| ![Búsqueda](docs/capturas/apf3/19-flujo-buscar.png) | Búsqueda de recetas en Inicio |
+| ![Detalle](docs/capturas/apf3/20-flujo-detalle.png) | Detalle de una receta |
+| ![Plan](docs/capturas/apf3/21-flujo-plan.png) | Receta planificada |
+| ![Registro de preparación](docs/capturas/apf3/22-flujo-registro-preparacion.png) | Registro de preparación |
+| ![Historial](docs/capturas/apf3/23-flujo-historial.png) | Preparación en Historial |
+| ![APK instalado](docs/capturas/apf3/24-apk-instalado.png) | App abierta desde un APK instalado |
 
 ## Instalación, ejecución y builds
 
@@ -331,12 +353,31 @@ eas build --platform android --profile preview
 
 El perfil `development` usa un cliente de desarrollo. `preview` distribuye un APK interno sin `developmentClient`, instalable y ejecutable sin un servidor de desarrollo.
 
+## Descarga del APK
+
+Genera un APK de vista previa con:
+
+```bash
+eas build --platform android --profile preview
+```
+
+<!-- COMPLETAR: enlace al build de EAS o al GitHub Release con el .apk -->
+
+## Cómo ejecutar las pruebas
+
+```bash
+npm test -- --runInBand
+```
+
+Las pruebas cubren validadores, utilidades del plan, filtros y mapeo de recetas. No se añadieron pruebas de integración de red, contexto ni pantallas porque requieren mocks del entorno nativo/API.
+
 ## Limitaciones y mejoras futuras
 
+- La autenticación es local y simulada: el inicio de sesión no verifica la contraseña contra un registro y no existe backend.
 - Las notificaciones son locales; la app no implementa notificaciones push remotas.
 - La entrega puede depender de los permisos del sistema y de restricciones de ahorro de batería del dispositivo.
 - Los horarios de comidas son fijos en `src/data/mealSlots.js`.
-- TheMealDB entrega recetas en inglés; la traducción es bajo demanda y depende de un servicio externo con cupo.
+- TheMealDB entrega recetas en inglés; la traducción es bajo demanda y depende del cupo diario de MyMemory.
 - Las dietas y los alérgenos se estiman con los datos de la receta y no equivalen a una verificación nutricional.
 
 ## Tecnologías
@@ -362,7 +403,9 @@ También se usan Context API, hooks de React, `fetch` con `AbortController` y se
 
 ## Roadmap
 
-No hay tareas pendientes registradas para APF3. Las posibilidades de mejora futuras se describen en [Limitaciones y mejoras futuras](#limitaciones-y-mejoras-futuras).
+- Backend con autenticación real y sincronización segura de datos.
+- Horarios de comida configurables por la persona usuaria.
+- Notificaciones push remotas, con un servicio de backend.
 
 ## Licencia
 
