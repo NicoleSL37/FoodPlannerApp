@@ -15,7 +15,7 @@ import {
 import { Feather } from '@expo/vector-icons';
 import { UserContext } from '../context/UserContext';
 import { colors } from '../theme/colors';
-import { Screen, ScreenHeader } from '../components';
+import { Screen, ScreenHeader, StarRating } from '../components';
 import usePermission from '../hooks/usePermission';
 import { logger } from '../utils/logger';
 
@@ -33,6 +33,7 @@ export default function PreparationRecordScreen({ route, navigation }) {
   const [capturedImageReady, setCapturedImageReady] = useState(false);
   const [busy, setBusy] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [rating, setRating] = useState(null);
   const cameraRef = useRef(null);
   const photoUriRef = useRef(null);
   const cameraPermissionRequested = useRef(false);
@@ -96,6 +97,8 @@ export default function PreparationRecordScreen({ route, navigation }) {
 
     const saveEntry = (selectedPhotoUri) => {
       try {
+        const validRating = rating === null || (Number.isInteger(rating) && rating >= 1 && rating <= 5);
+        if (!validRating) logger.warn('historial', 'Se recibió una valoración inválida; se guardará sin valoración.');
         addHistory({
           recipeId: recipe?.id || '',
           title: recipeTitle,
@@ -106,6 +109,7 @@ export default function PreparationRecordScreen({ route, navigation }) {
           slotId,
           hasPhoto: Boolean(selectedPhotoUri),
           photoUri: selectedPhotoUri,
+          rating: validRating ? rating : null,
         });
         setSaved(true);
         logger.info('historial', selectedPhotoUri ? 'Preparación guardada con foto.' : 'Preparación guardada sin foto.');
@@ -163,6 +167,10 @@ export default function PreparationRecordScreen({ route, navigation }) {
           <View style={styles.stepBadge}>
             <Text style={styles.stepBadgeText}>Último paso</Text>
           </View>
+        </View>
+
+        <View style={styles.ratingContainer}>
+          <StarRating value={rating} onChange={setRating} label="Valora esta preparación (opcional)" />
         </View>
 
         {/* Cámara real y estados de permiso/captura */}
@@ -258,6 +266,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingBottom: 90,
   },
+  ratingContainer: { width: '100%', marginBottom: 16, padding: 14, backgroundColor: colors.white,
+    borderRadius: 16, borderWidth: 1, borderColor: colors.border },
   currentRecipeCard: {
     width: '100%',
     backgroundColor: colors.border,
@@ -306,7 +316,7 @@ const styles = StyleSheet.create({
   stepBadgeText: {
     fontSize: 11,
     fontWeight: 'bold',
-    color: colors.primary,
+    color: colors.primaryText,
   },
   cameraViewfinder: {
     width: '100%',

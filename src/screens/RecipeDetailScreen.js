@@ -11,7 +11,7 @@ import {
 import { Feather, Ionicons } from '@expo/vector-icons';
 import { UserContext } from '../context/UserContext';
 import { colors } from '../theme/colors';
-import { Screen, RecipeImage, LoadingState, ErrorState, AddToPlanModal } from '../components';
+import { Screen, RecipeImage, LoadingState, ErrorState, AddToPlanModal, StarRating } from '../components';
 import { MEAL_SLOTS } from '../data/mealSlots';
 import { formatDayLabel, toPlanMeal } from '../utils/plan';
 import { categoryLabel } from '../data/categories';
@@ -23,7 +23,7 @@ import { getMealReminderDate } from '../services/notificationService';
 import { logger } from '../utils/logger';
 
 export default function RecipeDetailScreen({ route, navigation }) {
-  const { toggleFavorite, isFavorite, allergies, addViewed, plan, setMeal } = useContext(UserContext);
+  const { toggleFavorite, isFavorite, allergies, addViewed, plan, setMeal, history } = useContext(UserContext);
   const [planModalVisible, setPlanModalVisible] = useState(false);
 
   // Desde la lista llega la receta parcial (nombre y foto); los ingredientes y pasos se piden a la API
@@ -43,7 +43,7 @@ export default function RecipeDetailScreen({ route, navigation }) {
   };
 
   const backButton = (
-    <TouchableOpacity style={styles.circularButton} onPress={handleBack} accessibilityLabel="Volver">
+      <TouchableOpacity style={styles.circularButton} onPress={handleBack} accessibilityRole="button" accessibilityLabel="Volver">
       <Feather name="chevron-left" size={20} color={colors.text} style={{ marginRight: 2 }} />
     </TouchableOpacity>
   );
@@ -72,6 +72,10 @@ export default function RecipeDetailScreen({ route, navigation }) {
   const ingredients = spanish ? spanish.ingredients : recipe.ingredients;
   const steps = spanish ? spanish.steps : recipe.steps;
   const conflicts = isLoaded ? getAllergyConflicts(recipe.allergens, allergies) : [];
+  const personalRatings = history.filter((entry) => entry.recipeId === recipe.id && Number.isInteger(entry.rating) && entry.rating >= 1 && entry.rating <= 5);
+  const averageRating = personalRatings.length
+    ? personalRatings.reduce((total, entry) => total + entry.rating, 0) / personalRatings.length
+    : null;
 
   const handleCameraRecord = () => {
     navigation.navigate('PreparationRecord', { recipe: toPlanMeal(recipe), source: 'free' });
@@ -137,6 +141,7 @@ export default function RecipeDetailScreen({ route, navigation }) {
         <TouchableOpacity
           style={styles.circularButton}
           onPress={() => toggleFavorite(recipe)}
+          accessibilityRole="button"
           accessibilityLabel={favorite ? 'Quitar de favoritos' : 'Agregar a favoritos'}
         >
           <Ionicons name={favorite ? 'heart' : 'heart-outline'} size={18} color={colors.danger} />
@@ -159,6 +164,11 @@ export default function RecipeDetailScreen({ route, navigation }) {
         {/* Tarjeta Principal de Información */}
         <View style={styles.mainInfoCard}>
           <Text style={styles.recipeTitle}>{titleText}</Text>
+          {averageRating !== null ? (
+            <View style={styles.personalRating}>
+              <StarRating value={averageRating} label={`Tu promedio: ${averageRating.toFixed(1)} de 5 (${personalRatings.length} ${personalRatings.length === 1 ? 'valoración' : 'valoraciones'})`} readOnly size={16} />
+            </View>
+          ) : null}
 
           {/* Fila de Metadatos */}
           <View style={styles.metaRow}>
@@ -319,6 +329,7 @@ export default function RecipeDetailScreen({ route, navigation }) {
 }
 
 const styles = StyleSheet.create({
+  personalRating: { marginTop: 10 },
   translateRow: {
     marginTop: 16,
     alignItems: 'flex-start',
@@ -501,7 +512,7 @@ const styles = StyleSheet.create({
   sectionSubtitleBadge: {
     fontSize: 12,
     fontWeight: '700',
-    color: colors.primary,
+    color: colors.primaryText,
   },
   ingredientsCard: {
     backgroundColor: colors.white,
@@ -586,7 +597,7 @@ const styles = StyleSheet.create({
   cameraButtonText: {
     fontSize: 14,
     fontWeight: '800',
-    color: colors.primary,
+    color: colors.primaryText,
   },
   floatingFooter: {
     position: 'absolute',

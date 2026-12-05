@@ -7,6 +7,7 @@ import {
     FlatList,
     Platform,
   Alert,
+  useWindowDimensions,
 } from 'react-native';
 import { File } from 'expo-file-system';
 import { Feather } from '@expo/vector-icons';
@@ -15,7 +16,7 @@ import { colors } from '../theme/colors';
 import { categoryLabel } from '../data/categories';
 import { MEAL_SLOTS } from '../data/mealSlots';
 import { formatTimestamp } from '../utils/plan';
-import { RecipeImage, Screen, ScreenHeader } from '../components';
+import { RecipeImage, Screen, ScreenHeader, StarRating } from '../components';
 import { logger } from '../utils/logger';
 
 const warnedPhotoRecords = new Set();
@@ -65,7 +66,7 @@ const HistoryCard = React.memo(function HistoryCard({ item, onRemove }) {
             <View style={styles.categoryBadge}>
               <Text style={styles.categoryBadgeText}>{badgeFor(item)}</Text>
             </View>
-            <TouchableOpacity onPress={() => onRemove(item)} accessibilityLabel={`Borrar ${item.title} del historial`}>
+            <TouchableOpacity onPress={() => onRemove(item)} accessibilityRole="button" accessibilityLabel={`Borrar ${item.title} del historial`}>
               <Feather name="trash-2" size={16} color={colors.text50} />
             </TouchableOpacity>
           </View>
@@ -80,6 +81,9 @@ const HistoryCard = React.memo(function HistoryCard({ item, onRemove }) {
             <Text style={styles.metaTypeText}>{item.source === 'plan' ? 'Plan Semanal' : 'Cocina Libre'}</Text>
           </View>
         </View>
+        {Number.isInteger(item.rating) && item.rating >= 1 && item.rating <= 5 ? (
+          <View style={styles.ratingRow}><StarRating value={item.rating} label="" readOnly size={15} /></View>
+        ) : null}
       </View>
     </View>
   );
@@ -87,6 +91,8 @@ const HistoryCard = React.memo(function HistoryCard({ item, onRemove }) {
 
 export default function HistoryScreen({ navigation }) {
   const [activeTab, setActiveTab] = useState('Plan Semanal');
+  const { width } = useWindowDimensions();
+  const wideLayout = width >= 700;
 
   // El historial vive en UserContext y se guarda en AsyncStorage (por usuario)
   const { history, removeHistory } = useContext(UserContext);
@@ -136,6 +142,9 @@ export default function HistoryScreen({ navigation }) {
       </View>
 
       <FlatList
+        key={wideLayout ? 'history-grid' : 'history-list'}
+        numColumns={wideLayout ? 2 : 1}
+        columnWrapperStyle={wideLayout ? styles.historyColumns : undefined}
         style={styles.list}
         data={filteredHistory}
         keyExtractor={(item) => item.id}
@@ -163,6 +172,7 @@ export default function HistoryScreen({ navigation }) {
 }
 
 const styles = StyleSheet.create({
+  historyColumns: { gap: 14 },
   filterWrapper: {
     paddingHorizontal: 20,
     paddingBottom: 12,
@@ -236,11 +246,11 @@ const styles = StyleSheet.create({
   summaryBadgeText: {
     fontSize: 12,
     fontWeight: 'bold',
-    color: colors.primary,
+    color: colors.primaryText,
   },
   historyCard: {
     width: '100%',
-    height: 270,
+    minHeight: 270,
     borderRadius: 24,
     overflow: 'hidden',
     borderWidth: 1,
@@ -313,6 +323,7 @@ const styles = StyleSheet.create({
     borderColor: 'rgba(255, 255, 255, 0.4)',
     gap: 6,
   },
+  ratingRow: { marginTop: 8 },
   cardFooterTop: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -354,7 +365,7 @@ const styles = StyleSheet.create({
   metaTypeText: {
     fontSize: 11,
     fontWeight: 'bold',
-    color: colors.primary,
+    color: colors.primaryText,
   },
   emptyContainer: {
     paddingVertical: 60,

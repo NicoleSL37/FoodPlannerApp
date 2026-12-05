@@ -146,12 +146,16 @@ export function UserProvider({ children }) {
     const addHistory = useCallback((entry) => {
         const id = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
         const photoUri = typeof entry.photoUri === 'string' ? entry.photoUri : null;
+        const rating = entry.rating == null ? null
+            : Number.isInteger(entry.rating) && entry.rating >= 1 && entry.rating <= 5 ? entry.rating : null;
+        if (entry.rating != null && rating === null) logger.warn('historial', 'Se rechazó una valoración inválida al guardar el historial.');
         setHistory((prev) => [{
             id,
             createdAt: new Date().toISOString(),
             ...entry,
             photoUri,
             hasPhoto: Boolean(entry.hasPhoto || photoUri),
+            rating,
         }, ...prev].slice(0, MAX_HISTORY));
         if (entry.source === 'plan' && entry.planKey && entry.slotId && userEmail) {
             void notificationService.cancelMealReminder(userEmail, entry.planKey, entry.slotId);

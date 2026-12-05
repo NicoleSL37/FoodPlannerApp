@@ -15,3 +15,4 @@ export { default as RecentRecipes } from './RecentRecipes';
 export { default as AddToPlanModal } from './AddToPlanModal';
 export { default as PickRecipeModal } from './PickRecipeModal';
 export { default as ErrorBoundary } from './ErrorBoundary';
+export { default as StarRating } from './StarRating';
