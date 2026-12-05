@@ -99,6 +99,16 @@ export default function HistoryScreen({ navigation }) {
   const TAB_SOURCE = { 'Plan Semanal': 'plan', 'Cocina Libre': 'free' };
   const activeSource = TAB_SOURCE[activeTab];
   const visibleHistory = history.filter((item) => item.source === activeSource);
+  const remainder = visibleHistory.length % columns;
+  const listData = columns > 1 && remainder > 0
+    ? [
+      ...visibleHistory,
+      ...Array.from({ length: columns - remainder }, (_, index) => ({
+        id: `layout-spacer-${activeSource}-${index}`,
+        isLayoutSpacer: true,
+      })),
+    ]
+    : visibleHistory;
 
   const handleRemove = useCallback((item) => {
     Alert.alert('Borrar registro', `¿Borrar "${item.title}" de tu historial?`, [
@@ -146,9 +156,11 @@ export default function HistoryScreen({ navigation }) {
         numColumns={columns}
         columnWrapperStyle={columns > 1 ? styles.historyColumns : undefined}
         style={styles.list}
-        data={visibleHistory}
+        data={listData}
         keyExtractor={(item) => item.id}
-        renderItem={({ item }) => <HistoryCard item={item} onRemove={handleRemove} />}
+        renderItem={({ item }) => (item.isLayoutSpacer
+          ? <View style={styles.historyCardSpacer} />
+          : <HistoryCard item={item} onRemove={handleRemove} />)}
         ListHeaderComponent={(
           <View style={styles.summaryRow}>
             <Text style={styles.summaryLabel}>Registros guardados</Text>
@@ -250,7 +262,7 @@ const styles = StyleSheet.create({
     color: colors.primaryText,
   },
   historyCard: {
-    width: '100%',
+    flex: 1,
     minHeight: 270,
     borderRadius: 24,
     overflow: 'hidden',
@@ -264,6 +276,7 @@ const styles = StyleSheet.create({
     shadowRadius: 3,
     elevation: 2,
   },
+  historyCardSpacer: { flex: 1 },
   cardPhotoPlaceholder: {
     flex: 1,
     backgroundColor: colors.dark,
