@@ -386,12 +386,13 @@ Versiones declaradas en `package.json`:
 
 | Paquete | Versión |
 | ------- | ------- |
-| Expo | `^58.0.0` (SDK 58) |
+| Expo | `~58.1.1` (SDK 58) |
 | React Native | `0.88.1` |
 | React | `19.3.0` |
 | `expo-camera` | `~58.0.14` |
-| `expo-file-system` | `~58.0.13` |
-| `expo-notifications` | `~58.1.9` |
+| `expo-dev-client` | `~58.0.22` |
+| `expo-file-system` | `~58.0.16` |
+| `expo-notifications` | `~58.1.11` |
 | `expo-constants` | `~58.0.16` |
 | `@react-navigation/native` | `^7.3.18` |
 | `@react-navigation/native-stack` | `^7.18.10` |
