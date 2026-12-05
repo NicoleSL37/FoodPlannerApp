@@ -146,7 +146,7 @@ export default function PreparationRecordScreen({ route, navigation }) {
   };
 
   return (
-    <Screen>
+    <Screen edges={['top', 'bottom']}>
 
       <ScreenHeader title="Registro de Preparación" onBack={handleBack} />
 

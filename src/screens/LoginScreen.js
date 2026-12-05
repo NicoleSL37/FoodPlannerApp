@@ -40,7 +40,7 @@ export default function LoginScreen({ navigation }) {
     };
 
     return (
-        <Screen maxContentWidth={480}>
+        <Screen maxContentWidth={480} edges={['top', 'bottom']}>
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={{ flex: 1 }}>
                 <ScrollView
                     contentContainerStyle={styles.scrollContent}
@@ -92,7 +92,7 @@ export default function LoginScreen({ navigation }) {
 }
 
 const styles = StyleSheet.create({
-    scrollContent: { flexGrow: 1, justifyContent: 'center', padding: 24 },
+    scrollContent: { flexGrow: 1, justifyContent: 'center', padding: 12 },
     form: { width: '100%' },
     submit: { marginTop: 10 },
     registerButton: { alignItems: 'center', marginTop: 24, paddingVertical: 8 },

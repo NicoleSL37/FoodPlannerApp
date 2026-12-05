@@ -24,7 +24,7 @@ export default function OnboardingStep({
     children,
 }) {
     return (
-        <Screen maxContentWidth={maxContentWidth} style={styles.root}>
+        <Screen maxContentWidth={maxContentWidth} edges={['top', 'bottom']} style={styles.root}>
             {showDots && (
                 <View style={styles.dotsRow}>
                     {Array.from({ length: totalSteps }, (_, i) => (
@@ -53,7 +53,7 @@ export default function OnboardingStep({
 }
 
 const styles = StyleSheet.create({
-    root: { padding: 24, paddingTop: 40, justifyContent: 'space-between' },
+    root: { padding: 24, paddingTop: 12, paddingBottom: 12, justifyContent: 'space-between' },
     dotsRow: { flexDirection: 'row', alignSelf: 'center', gap: 8, marginBottom: 24 },
     dot: { width: 8, height: 6, borderRadius: 3, backgroundColor: colors.border },
     activeDot: { width: 28, backgroundColor: colors.primary },

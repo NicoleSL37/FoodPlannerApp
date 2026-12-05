@@ -127,7 +127,7 @@ export default function SettingsScreen({ navigation }) {
     };
 
     return (
-        <Screen>
+        <Screen edges={['top', 'bottom']}>
             <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
                 <ScreenHeader
                     title="Configuración"

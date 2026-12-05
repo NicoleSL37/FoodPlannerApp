@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { colors } from '../theme/colors';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { MEAL_SLOTS } from '../data/mealSlots';
 import { buildDays, dateKey, formatDayLabel } from '../utils/plan';
 import Chip from './Chip';
@@ -12,6 +13,7 @@ import PrimaryButton from './PrimaryButton';
  */
 export default function AddToPlanModal({ visible, recipeTitle, plan = {}, onClose, onConfirm }) {
     const { width } = useWindowDimensions();
+    const insets = useSafeAreaInsets();
     const days = useMemo(() => buildDays(0, 13), []);
     const [selectedKey, setSelectedKey] = useState(dateKey());
     const [selectedSlot, setSelectedSlot] = useState(null);
@@ -29,7 +31,7 @@ export default function AddToPlanModal({ visible, recipeTitle, plan = {}, onClos
     return (
         <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
             <Pressable style={styles.overlay} onPress={onClose}>
-                <Pressable style={[styles.sheet, width >= 700 && styles.wideSheet]} onPress={() => {}}>
+                <Pressable style={[styles.sheet, width >= 700 && styles.wideSheet, { paddingBottom: Math.max(32, insets.bottom + 8) }]} onPress={() => {}}>
                     <View style={styles.handle} />
                     <Text style={styles.title}>Añadir al plan</Text>
                     <Text style={styles.subtitle} numberOfLines={2}>{recipeTitle}</Text>

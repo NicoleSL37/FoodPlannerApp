@@ -11,6 +11,7 @@ import {
 } from 'react-native';
 import { Feather, Ionicons } from '@expo/vector-icons';
 import { UserContext } from '../context/UserContext';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { colors } from '../theme/colors';
 import { Screen, RecipeImage, LoadingState, ErrorState, AddToPlanModal, StarRating } from '../components';
 import { MEAL_SLOTS } from '../data/mealSlots';
@@ -24,6 +25,7 @@ import { getMealReminderDate } from '../services/notificationService';
 import { logger } from '../utils/logger';
 
 export default function RecipeDetailScreen({ route, navigation }) {
+  const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   const wideLayout = width >= 700;
   const { toggleFavorite, isFavorite, allergies, addViewed, plan, setMeal, history } = useContext(UserContext);
@@ -54,9 +56,9 @@ export default function RecipeDetailScreen({ route, navigation }) {
   // Sin ningún dato todavía: pantalla de carga o de error
   if (!recipe) {
     return (
-      <Screen>
-        <View style={styles.floatingHeader}>{backButton}</View>
-        <View style={styles.fallback}>
+      <Screen edges={['bottom']} ignoreTopInset translucentStatusBar>
+        <View style={[styles.floatingHeader, { top: insets.top + 8 }]}>{backButton}</View>
+        <View style={[styles.fallback, { paddingTop: insets.top + 36 }]}>
           {status === 'error' ? (
             <ErrorState title="No pudimos cargar la receta" message={error} onRetry={reload} />
           ) : (
@@ -136,10 +138,10 @@ export default function RecipeDetailScreen({ route, navigation }) {
   };
 
   return (
-    <Screen>
+    <Screen edges={['bottom']} ignoreTopInset translucentStatusBar>
 
       {/* Header Flotante superior */}
-      <View style={styles.floatingHeader}>
+      <View style={[styles.floatingHeader, { top: insets.top + 8 }]}>
         {backButton}
         <TouchableOpacity
           style={styles.circularButton}
@@ -367,7 +369,7 @@ const styles = StyleSheet.create({
   fallback: {
     flex: 1,
     justifyContent: 'center',
-    paddingTop: 60,
+    paddingTop: 0,
     paddingHorizontal: 20,
   },
   noticeBox: {
@@ -395,7 +397,7 @@ const styles = StyleSheet.create({
   },
   floatingHeader: {
     position: 'absolute',
-    top: 40,
+    top: 8,
     left: 0,
     right: 0,
     flexDirection: 'row',

@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { View } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { UserProvider } from './src/context/UserContext';
 import AppNavigator, { navigationRef } from './src/navigation/AppNavigator';
 import ErrorBoundary from './src/components/ErrorBoundary';
@@ -23,11 +24,13 @@ export default function App() {
 
     return (
         <View style={{ flex: 1, backgroundColor: colors.background }}>
-            <ErrorBoundary navigationRef={navigationRef}>
-                <UserProvider>
-                    <AppNavigator />
-                </UserProvider>
-            </ErrorBoundary>
+            <SafeAreaProvider>
+                <ErrorBoundary navigationRef={navigationRef}>
+                    <UserProvider>
+                        <AppNavigator />
+                    </UserProvider>
+                </ErrorBoundary>
+            </SafeAreaProvider>
         </View>
     );
 }

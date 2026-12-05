@@ -111,7 +111,7 @@ export default function HistoryScreen({ navigation }) {
   };
 
   return (
-    <Screen>
+    <Screen edges={['top', 'bottom']}>
 
       <ScreenHeader title="Mi Historial" onBack={handleBack} />
 

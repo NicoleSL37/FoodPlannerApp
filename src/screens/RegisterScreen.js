@@ -54,7 +54,7 @@ export default function RegisterScreen({ navigation }) {
   };
 
   return (
-    <Screen maxContentWidth={480}>
+    <Screen maxContentWidth={480} edges={['top', 'bottom']}>
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={{ flex: 1 }}>
         <ScrollView
           contentContainerStyle={styles.scrollContent}
@@ -119,8 +119,8 @@ const styles = StyleSheet.create({
   scrollContent: {
     flexGrow: 1,
     paddingHorizontal: 24,
-    paddingTop: 20,
-    paddingBottom: 24,
+    paddingTop: 8,
+    paddingBottom: 12,
   },
   form: { width: '100%' },
   submit: { marginTop: 10 },

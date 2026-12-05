@@ -39,7 +39,7 @@ export default function DiagnosticsScreen({ navigation }) {
     const visibleLogs = levelFilter === 'TODOS' ? logs : logs.filter((entry) => entry.level === levelFilter);
 
     return (
-        <Screen>
+        <Screen edges={['top', 'bottom']}>
             <ScreenHeader title="Registro de eventos" onBack={() => navigation.goBack()} />
             <View style={styles.filterWrapper}>
                 <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.filters}>

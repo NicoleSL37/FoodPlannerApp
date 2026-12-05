@@ -2,6 +2,7 @@ import React from 'react';
 import { FlatList, Image, Modal, Pressable, StyleSheet, Text, TouchableOpacity, View, useWindowDimensions } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { colors } from '../theme/colors';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { categoryLabel } from '../data/categories';
 import EmptyState from './EmptyState';
 
@@ -11,10 +12,11 @@ import EmptyState from './EmptyState';
  */
 export default function PickRecipeModal({ visible, title, recipes, onClose, onSelect }) {
     const { width } = useWindowDimensions();
+    const insets = useSafeAreaInsets();
     return (
         <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
             <Pressable style={styles.overlay} onPress={onClose}>
-                <Pressable style={[styles.sheet, width >= 700 && styles.wideSheet]} onPress={() => {}}>
+                <Pressable style={[styles.sheet, width >= 700 && styles.wideSheet, { paddingBottom: Math.max(24, insets.bottom + 8) }]} onPress={() => {}}>
                     <View style={styles.handle} />
                     <Text style={styles.title}>{title}</Text>
                     <Text style={styles.subtitle}>Elige entre tus favoritas y las que viste hace poco</Text>
