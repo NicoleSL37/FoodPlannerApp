@@ -8,23 +8,23 @@ Proyecto del curso *Desarrollo de Aplicaciones Móviles* (proyecto 5 de la guía
 
 1. [Descripción y propósito](#descripción-y-propósito)
 2. [Estado de los avances](#estado-de-los-avances)
-3. [Funcionalidades](#funcionalidades)
-4. [Flujo integrado](#flujo-integrado)
-5. [Arquitectura](#arquitectura)
-6. [Funcionalidad nativa](#funcionalidad-nativa)
-7. [Permisos](#permisos)
-8. [Notificaciones](#notificaciones)
-9. [Errores, validaciones y registro](#errores-validaciones-y-registro)
-10. [Casos de prueba APF3](#casos-de-prueba-apf3)
-11. [Evidencias](#evidencias)
-12. [Instalación, ejecución y builds](#instalación-ejecución-y-builds)
-13. [Limitaciones y mejoras futuras](#limitaciones-y-mejoras-futuras)
-14. [Tecnologías](#tecnologías)
-15. [Roadmap](#roadmap)
-16. [Licencia](#licencia)
-17. [Proyecto final](#proyecto-final)
-18. [Descarga del APK](#descarga-del-apk)
-19. [Cómo ejecutar las pruebas](#cómo-ejecutar-las-pruebas)
+3. [Proyecto final](#proyecto-final)
+4. [Funcionalidades](#funcionalidades)
+5. [Flujo integrado](#flujo-integrado)
+6. [Arquitectura](#arquitectura)
+7. [Funcionalidad nativa](#funcionalidad-nativa)
+8. [Permisos](#permisos)
+9. [Notificaciones](#notificaciones)
+10. [Errores, validaciones y registro](#errores-validaciones-y-registro)
+11. [Casos de prueba](#casos-de-prueba)
+12. [Evidencias](#evidencias)
+13. [Instalación, ejecución y builds](#instalación-ejecución-y-builds)
+14. [Descarga del APK](#descarga-del-apk)
+15. [Cómo ejecutar las pruebas](#cómo-ejecutar-las-pruebas)
+16. [Limitaciones y mejoras futuras](#limitaciones-y-mejoras-futuras)
+17. [Tecnologías](#tecnologías)
+18. [Roadmap](#roadmap)
+19. [Licencia](#licencia)
 
 ## Descripción y propósito
 
@@ -46,14 +46,14 @@ Las pantallas actuales incluyen acceso y registro, selección de dieta y alergia
 El flujo completo es **buscar → detalle → guardar → planificar → registrar preparación → recordatorio**. El recordatorio local acompaña la comida planificada; también se puede registrar una preparación desde Cocina Libre.
 
 - **Valoración personal:** permite asignar de una a cinco estrellas a cada preparación. Las valoraciones se conservan en el historial; el detalle muestra el promedio personal cuando existe.
-- **Filtro por ingrediente:** Inicio permite buscar por nombre o ingrediente. El ingrediente se escribe en inglés (`chicken_breast`); la aplicación no traduce automáticamente. Se aplican los filtros disponibles de dieta y alergias.
+- **Filtro por ingrediente:** Inicio permite buscar por nombre o ingrediente. El ingrediente se escribe en inglés (`chicken_breast`); la aplicación no traduce automáticamente. En la búsqueda por ingrediente la API entrega datos resumidos, por lo que las alergias se avisan en el Detalle de la receta y no filtran la lista.
 
 ### Checklist de la rúbrica
 
 - [x] **Arquitectura y organización (20 %):** estructura `src/`, hooks, componentes, servicios y utilidades documentados en [Arquitectura](#arquitectura).
 - [x] **Funcionalidad y alcance (25 %):** flujo y búsquedas descritos en [Funcionalidades](#funcionalidades) y esta sección.
 - [x] **Datos, persistencia y nativas (20 %):** AsyncStorage, cámara, fotos privadas y recordatorios locales en [Funcionalidad nativa](#funcionalidad-nativa), [Notificaciones](#notificaciones) y [Arquitectura](#arquitectura).
-- [x] **Interfaz, UX y diseño responsivo (15 %):** contenedor adaptable, accesibilidad y casos pendientes en [Casos de prueba APF3](#casos-de-prueba-apf3).
+- [x] **Interfaz, UX y diseño responsivo (15 %):** contenedor adaptable y accesibilidad en [Evidencias](#evidencias) y en los casos [P25–P27](#casos-de-prueba).
 - [x] **Despliegue, evidencias, documentación y sustentación (20 %):** [Evidencias](#evidencias), [Descarga del APK](#descarga-del-apk) y documentación del proyecto.
 
 ## Funcionalidades
@@ -251,7 +251,7 @@ Optimizaciones presentes: `FlatList` para Historial, cantidad inicial acotada y 
 
 Desde **Configuración → Diagnóstico → Ver registro de eventos** se puede consultar el historial reciente y filtrarlo por nivel. «Borrar registro» pide confirmación y borra los registros en memoria y los errores persistidos.
 
-## Casos de prueba APF3
+## Casos de prueba
 
 | ID | Caso | Pasos | Resultado esperado | Estado |
 | -- | ---- | ----- | ------------------ | ------ |
@@ -279,9 +279,9 @@ Desde **Configuración → Diagnóstico → Ver registro de eventos** se puede c
 | P22 | Formularios vacíos o inválidos | Revisar validaciones de acceso y registro | Los errores impiden guardar o iniciar sesión con datos inválidos | Verificado por revisión de código (sin prueba en celular) |
 | P23 | AsyncStorage con JSON corrupto | Revisar la recuperación ante datos JSON inválidos | Registra error y usa valores predeterminados | Verificado por revisión de código (sin prueba en celular) |
 | P24 | APK instalado | Instalar el APK de vista previa y abrir la app | La aplicación arranca desde el APK instalado | ✅ Probado en celular |
-| P25 | Valoración personal | Registrar una preparación con estrellas y revisar Historial y Detalle | Se conserva la puntuación y el promedio personal coincide | Pendiente de prueba en celular | ✅ Probado en celular |
+| P25 | Valoración personal | Registrar una preparación con estrellas y revisar Historial y Detalle | Se conserva la puntuación y el promedio personal coincide | ✅ Probado en celular |
 | P26 | Búsqueda por ingrediente | Buscar `chicken_breast` y `chicken breast`; probar vacío y sin conexión con reintento; abrir una receta con una alergia marcada | Muestra resultados, estado vacío y error con reintento; el aviso de alergia aparece en el Detalle de la receta | ✅ Probado en celular |
-| P27 | Diseño adaptable | Recorrer Inicio, Plan, Historial y modales en 320–360 dp y en tablet | Controles legibles, contenido desplazable y listas centradas/adaptadas | Pendiente de prueba en celular |
+| P27 | Diseño adaptable | Recorrer Inicio, Plan, Historial y modales en 320–360 dp y con ancho de 840 dp simulado en un celular físico (Opciones de desarrollador → Ancho mínimo) | Controles legibles, contenido desplazable y listas adaptadas | ✅ Probado en celular (pantalla ancha simulada a 840 dp) |
 
 ## Evidencias
 
@@ -333,6 +333,25 @@ Las 24 capturas APF3 están disponibles en `docs/capturas/apf3/`; el [índice de
 | ![Historial](docs/capturas/apf3/23-flujo-historial.png) | Preparación en Historial |
 | ![APK instalado](docs/capturas/apf3/24-apk-instalado.png) | App abierta desde un APK instalado |
 
+### Proyecto final
+
+| Prueba | Evidencia | Qué muestra |
+| ------ | -------- | ----------- |
+| P25 | ![Valoración en Historial](docs/capturas/final/25-valoracion-historial.png) | Estrellas guardadas en el registro de preparación |
+| P25 | ![Valoración en Detalle](docs/capturas/final/25-valoracion-detalle.png) | Promedio personal de la receta en el Detalle |
+| P26 | ![Búsqueda por ingrediente](docs/capturas/final/26-busqueda-ingrediente.png) | Resultados de búsqueda por ingrediente |
+| P26 | ![Búsqueda por ingrediente sin resultados](docs/capturas/final/26-ingrediente-vacio.png) | Estado vacío de la búsqueda por ingrediente |
+| P26 | ![Búsqueda por ingrediente sin conexión](docs/capturas/final/26-ingrediente-sin-conexion.png) | Error de conexión y opción de reintento |
+| P27 | ![Diseño adaptable en Inicio, ancho simulado](docs/capturas/final/27-tablet-inicio.png) | Inicio con ancho de 840 dp simulado en un celular físico mediante Opciones de desarrollador → Ancho mínimo; no se probó en una tablet |
+| P27 | ![Diseño adaptable en Plan, ancho simulado](docs/capturas/final/27-tablet-plan.png) | Plan con ancho de 840 dp simulado en un celular físico; no se probó en una tablet |
+| P27 | ![Diseño adaptable en Historial, ancho simulado](docs/capturas/final/27-tablet-historial.png) | Historial con ancho de 840 dp simulado en un celular físico; no se probó en una tablet |
+| P27 | ![Plan en pantalla pequeña](docs/capturas/final/27-pequena-plan.png) | Plan en pantalla estrecha |
+| P27 | ![Plan en celular](docs/capturas/final/27-celular-plan.png) | Plan en ancho de celular |
+| P27 | ![Modal en celular](docs/capturas/final/27-celular-modal.png) | Modal de selección en ancho de celular |
+| P27 | ![Inicio en celular](docs/capturas/final/27-celular-inicio.png) | Inicio en ancho de celular |
+| P27 | ![Historial en celular](docs/capturas/final/27-celular-historial.png) | Historial en ancho de celular |
+| P27 | ![Detalle en celular](docs/capturas/final/27-celular-detalle.png) | Detalle de receta en ancho de celular |
+
 ## Instalación, ejecución y builds
 
 Requisitos: Node.js/npm y acceso a internet para instalar paquetes, consultar recetas y traducir.
@@ -379,6 +398,7 @@ Las pruebas cubren validadores, utilidades del plan, filtros y mapeo de recetas.
 - Los horarios de comidas son fijos en `src/data/mealSlots.js`.
 - TheMealDB entrega recetas en inglés; la traducción es bajo demanda y depende del cupo diario de MyMemory.
 - Las dietas y los alérgenos se estiman con los datos de la receta y no equivalen a una verificación nutricional.
+- En la búsqueda por ingrediente la API entrega datos resumidos, por lo que las alergias se avisan en el Detalle de la receta y no filtran la lista.
 
 ## Tecnologías
 
