@@ -97,7 +97,8 @@ export default function HistoryScreen({ navigation }) {
   const { history, removeHistory } = useContext(UserContext);
 
   const TAB_SOURCE = { 'Plan Semanal': 'plan', 'Cocina Libre': 'free' };
-  const filteredHistory = history.filter((item) => item.source === TAB_SOURCE[activeTab]);
+  const activeSource = TAB_SOURCE[activeTab];
+  const visibleHistory = history.filter((item) => item.source === activeSource);
 
   const handleRemove = useCallback((item) => {
     Alert.alert('Borrar registro', `¿Borrar "${item.title}" de tu historial?`, [
@@ -145,13 +146,13 @@ export default function HistoryScreen({ navigation }) {
         numColumns={columns}
         columnWrapperStyle={columns > 1 ? styles.historyColumns : undefined}
         style={styles.list}
-        data={filteredHistory}
+        data={visibleHistory}
         keyExtractor={(item) => item.id}
         renderItem={({ item }) => <HistoryCard item={item} onRemove={handleRemove} />}
         ListHeaderComponent={(
           <View style={styles.summaryRow}>
             <Text style={styles.summaryLabel}>Registros guardados</Text>
-            <View style={styles.summaryBadge}><Text style={styles.summaryBadgeText}>{filteredHistory.length} recetas</Text></View>
+            <View style={styles.summaryBadge}><Text style={styles.summaryBadgeText}>{visibleHistory.length} recetas</Text></View>
           </View>
         )}
         ListEmptyComponent={(
@@ -171,7 +172,7 @@ export default function HistoryScreen({ navigation }) {
 }
 
 const styles = StyleSheet.create({
-  historyColumns: { gap: 14 },
+  historyColumns: { gap: 14, justifyContent: 'space-between' },
   wideListContent: { paddingHorizontal: 7 },
   filterWrapper: {
     paddingHorizontal: 20,
