@@ -6,6 +6,7 @@ import {
     TextInput,
     TouchableOpacity,
     ScrollView,
+    useWindowDimensions,
 } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { UserContext } from '../context/UserContext';
@@ -21,10 +22,16 @@ export default function HomeScreen({ navigation }) {
     const { userName, dietaryPreference, allergies, toggleFavorite, isFavorite, viewed, clearViewed } = useContext(UserContext);
     const [selectedCategory, setSelectedCategory] = useState(DEFAULT_CATEGORY);
     const [query, setQuery] = useState('');
+    const [searchMode, setSearchMode] = useState('name');
+    const { width: windowWidth } = useWindowDimensions();
 
     // Esperamos a que el usuario deje de escribir antes de llamar a la API
     const debouncedQuery = useDebouncedValue(query.trim(), 500);
-    const { recipes, status, error, reload } = useRecipes({ category: selectedCategory, query: debouncedQuery });
+    const { recipes, status, error, reload } = useRecipes({
+        category: selectedCategory,
+        query: searchMode === 'name' ? debouncedQuery : '',
+        ingredient: searchMode === 'ingredient' ? debouncedQuery.replace(/\s+/g, '_') : '',
+    });
 
     // Aplica la dieta y las alergias del usuario a lo que llegó de la API
     const visibleRecipes = useMemo(
@@ -35,6 +42,7 @@ export default function HomeScreen({ navigation }) {
     const preferencesText = describePreferences(dietaryPreference, allergies);
     const hasAllergies = allergies.some((a) => a !== 'Ninguna');
     const isSearching = debouncedQuery.length > 0;
+    const isWide = windowWidth >= 700;
     const handleOpenRecipe = useCallback((recipe) => {
         navigation.navigate('RecipeDetail', { recipeId: recipe.id, recipe });
     }, [navigation]);
@@ -56,7 +64,9 @@ export default function HomeScreen({ navigation }) {
                 <EmptyState
                     icon="search"
                     title="No encontramos recetas"
-                    message="Prueba con otra búsqueda o categoría. Los nombres de las recetas están en inglés."
+                    message={searchMode === 'ingredient'
+                        ? 'Prueba otro ingrediente en inglés (por ejemplo, chicken_breast).'
+                        : 'Prueba con otra búsqueda o categoría. Los nombres de las recetas están en inglés.'}
                 />
             ) : (
                 <EmptyState
@@ -66,9 +76,8 @@ export default function HomeScreen({ navigation }) {
                 />
             );
         }
-        return visibleRecipes.map((recipe) => (
-            <RecipeCard
-                key={recipe.id}
+        return <View style={[styles.recipeGrid, isWide && styles.recipeGridWide]}>{visibleRecipes.map((recipe) => (
+            <View key={recipe.id} style={isWide ? styles.recipeGridCell : undefined}><RecipeCard
                 recipe={recipe}
                 title={recipe.title}
                 image={recipe.image}
@@ -79,8 +88,8 @@ export default function HomeScreen({ navigation }) {
                 isFavorite={isFavorite(recipe.id)}
                 onToggleFavorite={toggleFavorite}
                 onViewRecipe={handleOpenRecipe}
-            />
-        ));
+            /></View>
+        ))}</View>;
     };
 
     return (
@@ -99,6 +108,7 @@ export default function HomeScreen({ navigation }) {
                     <TouchableOpacity
                         style={styles.settingsButton}
                         onPress={() => navigation.navigate('Settings')}
+                        accessibilityRole="button"
                         accessibilityLabel="Abrir configuración"
                     >
                         <Feather name="settings" size={18} color={colors.text} />
@@ -106,10 +116,19 @@ export default function HomeScreen({ navigation }) {
                 </View>
 
                 {/* Barra de Búsqueda */}
+                <View style={styles.searchModes}>
+                    {[['name', 'Nombre'], ['ingredient', 'Ingrediente']].map(([mode, label]) => (
+                        <TouchableOpacity key={mode} style={[styles.searchMode, searchMode === mode && styles.searchModeActive]}
+                            onPress={() => { setSearchMode(mode); setQuery(''); }} accessibilityRole="button"
+                            accessibilityLabel={`Buscar por ${label.toLowerCase()}`}>
+                            <Text style={[styles.searchModeText, searchMode === mode && styles.searchModeTextActive]}>{label}</Text>
+                        </TouchableOpacity>
+                    ))}
+                </View>
                 <View style={styles.searchContainer}>
                     <Feather name="search" size={16} color={colors.text40} style={styles.searchIcon} />
                     <TextInput
-                        placeholder="Buscar recetas (en inglés)..."
+                        placeholder={searchMode === 'ingredient' ? 'Ej. chicken breast' : 'Buscar recetas (en inglés)...'}
                         placeholderTextColor={colors.text40}
                         style={styles.searchInput}
                         value={query}
@@ -118,11 +137,12 @@ export default function HomeScreen({ navigation }) {
                         autoCorrect={false}
                     />
                     {query.length > 0 && (
-                        <TouchableOpacity onPress={() => setQuery('')} accessibilityLabel="Borrar búsqueda">
+                        <TouchableOpacity onPress={() => setQuery('')} accessibilityRole="button" accessibilityLabel="Borrar búsqueda">
                             <Feather name="x" size={16} color={colors.text50} />
                         </TouchableOpacity>
                     )}
                 </View>
+                {searchMode === 'ingredient' ? <Text style={styles.noteText}>El ingrediente se busca en inglés; puedes escribir espacios o guiones bajos. No traducimos el texto automáticamente.</Text> : null}
 
                 {/* Categorías (de TheMealDB) */}
                 <ScrollView
@@ -162,7 +182,7 @@ export default function HomeScreen({ navigation }) {
                 <View style={styles.sectionContainer}>
                     <View style={styles.sectionHeader}>
                         <Text style={styles.sectionTitle} numberOfLines={1}>
-                            {isSearching ? `Resultados para "${debouncedQuery}"` : categoryLabel(selectedCategory)}
+                            {isSearching ? `${searchMode === 'ingredient' ? 'Recetas con' : 'Resultados para'} "${debouncedQuery}"` : categoryLabel(selectedCategory)}
                         </Text>
                         {status === 'success' && (
                             <Text style={styles.seeAllText}>{visibleRecipes.length} recetas</Text>
@@ -188,7 +208,7 @@ const styles = StyleSheet.create({
         marginHorizontal: 20,
         fontSize: 11,
         fontWeight: '600',
-        color: colors.primary,
+        color: colors.primaryText,
     },
     categoriesScroll: {
         paddingHorizontal: 20,
@@ -242,6 +262,11 @@ const styles = StyleSheet.create({
     searchIcon: {
         marginRight: 8,
     },
+    searchModes: { marginHorizontal: 20, marginTop: 8, flexDirection: 'row', gap: 8 },
+    searchMode: { paddingHorizontal: 14, paddingVertical: 8, borderRadius: 16, backgroundColor: colors.border },
+    searchModeActive: { backgroundColor: colors.primary },
+    searchModeText: { color: colors.text, fontSize: 12, fontWeight: '700' },
+    searchModeTextActive: { color: colors.white },
     searchInput: {
         flex: 1,
         fontSize: 13,
@@ -266,6 +291,9 @@ const styles = StyleSheet.create({
     seeAllText: {
         fontSize: 12,
         fontWeight: '700',
-        color: colors.primary,
+        color: colors.primaryText,
     },
+    recipeGrid: { gap: 14 },
+    recipeGridWide: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' },
+    recipeGridCell: { width: '48.5%' },
 });

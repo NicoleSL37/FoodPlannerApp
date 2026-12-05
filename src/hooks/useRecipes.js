@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
-import { getRecipeById, getRecipesByCategory, searchRecipes } from '../services/recipesService';
+import { getRecipeById, getRecipesByCategory, searchRecipes, searchRecipesByIngredient } from '../services/recipesService';
 
 /**
  * Lista de recetas: si hay `query` busca por nombre, si no trae la categoría.
  * Devuelve { recipes, status: 'loading' | 'success' | 'error', error, reload }.
  */
-export function useRecipes({ category, query }) {
+export function useRecipes({ category, query, ingredient }) {
     const [state, setState] = useState({ recipes: [], status: 'loading', error: '' });
     const [reloadKey, setReloadKey] = useState(0);
 
@@ -13,7 +13,9 @@ export function useRecipes({ category, query }) {
         let cancelled = false; // evita actualizar el estado si la pantalla cambió de búsqueda o se cerró
         setState((prev) => ({ ...prev, status: 'loading', error: '' }));
 
-        const request = query ? searchRecipes(query) : getRecipesByCategory(category);
+        const request = ingredient
+            ? searchRecipesByIngredient(ingredient)
+            : query ? searchRecipes(query) : getRecipesByCategory(category);
         request
             .then((recipes) => {
                 if (!cancelled) setState({ recipes, status: 'success', error: '' });
@@ -25,7 +27,7 @@ export function useRecipes({ category, query }) {
         return () => {
             cancelled = true;
         };
-    }, [category, query, reloadKey]);
+    }, [category, query, ingredient, reloadKey]);
 
     const reload = useCallback(() => setReloadKey((key) => key + 1), []);
 

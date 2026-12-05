@@ -55,6 +55,12 @@ export async function searchRecipes(query) {
     return toArray(data).map(mapMealToRecipe);
 }
 
+/** Busca recetas por ingrediente en inglés; filter.php devuelve resúmenes sin ingredientes. */
+export async function searchRecipesByIngredient(ingredient) {
+    const data = await request(`filter.php?i=${encodeURIComponent(ingredient)}`);
+    return toArray(data).map((meal) => mapSummaryToRecipe(meal, ''));
+}
+
 /** Lista las recetas de una categoría. Devuelve recetas parciales (id, nombre y foto). */
 export async function getRecipesByCategory(category) {
     const data = await request(`filter.php?c=${encodeURIComponent(category)}`);
