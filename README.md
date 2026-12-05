@@ -372,7 +372,7 @@ eas build --platform android --profile preview
 
 El perfil `development` usa un cliente de desarrollo. `preview` distribuye un APK interno sin `developmentClient`, instalable y ejecutable sin un servidor de desarrollo.
 
-## Descarga del APK
+### Descarga del APK
 
 **APK de Android (versión final):** [FoodPlanner v1.0.0 en GitHub Releases](https://github.com/NicoleSL37/FoodPlannerApp/releases/tag/v1.0.0)
 
@@ -385,14 +385,6 @@ Para generar un APK propio desde el código:
 ```bash
 eas build --platform android --profile preview
 ```
-
-Genera un APK de vista previa con:
-
-```bash
-eas build --platform android --profile preview
-```
-
-Descarga el APK de vista previa (Android): [FoodPlanner v1.0.0](https://expo.dev/accounts/nicolesl37/projects/FoodPlannerApp/builds/f8de36ed-e4c5-4d74-a3ad-a77c0f660efd)
 
 ## Cómo ejecutar las pruebas
 
